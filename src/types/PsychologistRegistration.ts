@@ -4,5 +4,4 @@ export interface PsychologistRegistration {
   email: string;
   registrationNumber: string;
   password: string;
-  passwordConfirmation: string;
 }
