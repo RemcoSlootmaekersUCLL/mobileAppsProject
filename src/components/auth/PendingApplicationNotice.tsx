@@ -10,7 +10,8 @@ export default function PendingApplicationNotice() {
       <Text size="md" color="#52626E">
         Bedankt voor je aanmelding. We controleren je professionele gegevens. Je
         krijgt pas toegang tot de psychologenomgeving nadat je aanvraag is
-        goedgekeurd. Je zal op de hoogte gehouden worden via email.
+        goedgekeurd. Je zal op de hoogte gehouden worden via email. Ook zul je
+        een email krijgen van Supabase.
       </Text>
     </View>
   );
