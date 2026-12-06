@@ -42,6 +42,19 @@ export default function AppLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="register"
+        options={{
+          title: "Registreer",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "log-in" : "log-in-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
