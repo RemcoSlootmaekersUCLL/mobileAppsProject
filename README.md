@@ -11,7 +11,7 @@ Naar de psycholoog gaan is een sterkte, geen teken van zwakte.
 
 ### Het Idee
 
-AnoTalks wordt een platform waar je volledig anoniem een eerste gesprek kan hebben met een psycholoog. Wanneer je de site bezoekt, krijg een willekeurige anonieme naam. Je kan dan aanduiden wat je het meest in de weg ligt en een gesprek beginnen met een officieel geregistreerde psycholoog / psychologe. Alles wat er in dat gesprek gezegd wordt, is tussen jou en de hulpverlenende.
+AnoTalks wordt een platform waar je volledig anoniem een eerste gesprek kan hebben met een psycholoog. Wanneer je de site bezoekt, krijg je een willekeurige anonieme naam. Je kan dan aanduiden wat je het meest in de weg ligt en een gesprek beginnen met een officieel geregistreerde psycholoog / psychologe. Alles wat er in dat gesprek gezegd wordt, is tussen jou en de hulpverlenende.
 
 ## Doelgroep
 
