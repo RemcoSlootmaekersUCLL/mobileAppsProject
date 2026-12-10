@@ -1,7 +1,7 @@
 import { StyleSheet, TextInput, type KeyboardTypeOptions } from "react-native";
 import { Text } from "@/components/primitives/Text";
 
-interface RegistrationTextFieldProps {
+interface InputFieldProps {
   label: string;
   value: string;
   onChangeText: (value: string) => void;
@@ -12,7 +12,7 @@ interface RegistrationTextFieldProps {
   testID: string;
 }
 
-export default function RegistrationTextField({
+export default function InputField({
   label,
   value,
   onChangeText,
@@ -21,7 +21,7 @@ export default function RegistrationTextField({
   autoCapitalize = "sentences",
   secureTextEntry = false,
   testID,
-}: RegistrationTextFieldProps) {
+}: InputFieldProps) {
   return (
     <>
       <Text size="sm" weight="medium" color="#1B2A35">

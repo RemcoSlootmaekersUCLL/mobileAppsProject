@@ -1,18 +1,24 @@
+import { useAuthStore } from "@/state/useAuthStore";
 import { Text, StyleSheet, View } from "react-native";
 
 const APP_NAME = "AnoTalks";
 
 const Header = () => {
+  const user = useAuthStore((state) => state.user);
+  const displayName = user?.name?.trim() || "Anoniem";
+
   return (
     <View style={styles.header}>
       <Text style={styles.appName}>{APP_NAME}</Text>
       <View
         style={styles.anonBadge}
         accessible
-        accessibilityLabel="Je identiteit is verborgen"
+        accessibilityLabel={
+          user ? `Ingelogd als ${displayName}` : "Je identiteit is verborgen"
+        }
       >
         <View style={styles.anonDot} />
-        <Text style={styles.anonText}>Anoniem</Text>
+        <Text style={styles.anonText}>{displayName}</Text>
       </View>
     </View>
   );
