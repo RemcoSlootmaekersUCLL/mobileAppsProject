@@ -1,4 +1,4 @@
-import { Alert, ScrollView, StyleSheet } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useCallback, useEffect, useState } from "react";
 import Header from "@/components/Header";
@@ -103,10 +103,7 @@ function AdminApplicationsContent() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
+      <View style={styles.content}>
         <Header />
 
         <ApplicationOverview
@@ -117,7 +114,7 @@ function AdminApplicationsContent() {
           onRefresh={() => void refresh()}
           onReview={confirmDecision}
         />
-      </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
