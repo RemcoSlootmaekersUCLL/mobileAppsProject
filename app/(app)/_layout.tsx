@@ -1,15 +1,17 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { useAuthStore } from "@/state/useAuthStore";
+import { Alert } from "react-native";
 
 export default function AppLayout() {
-  // Uncomment when you implement Supabase authentication:
-  // const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  // if (!isAuthenticated) return <Redirect href="/login" />;
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const logout = useAuthStore((state) => state.logout);
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarHideOnKeyboard: true,
         tabBarActiveTintColor: "#2E6770",
         tabBarInactiveTintColor: "#52626E",
         tabBarStyle: { backgroundColor: "#EDF1F3", borderTopColor: "#C9D4D9" },
@@ -44,16 +46,40 @@ export default function AppLayout() {
         }}
       />
       <Tabs.Screen
-        name="register"
+        name="login"
         options={{
-          title: "Registreer",
+          title: isAuthenticated ? "Log uit" : "Log in",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? "log-in" : "log-in-outline"}
+              name={
+                isAuthenticated
+                  ? focused
+                    ? "log-out"
+                    : "log-out-outline"
+                  : focused
+                    ? "person-circle"
+                    : "person-circle-outline"
+              }
               size={size}
               color={color}
             />
           ),
+        }}
+        listeners={{
+          tabPress: (event) => {
+            if (!isAuthenticated) return;
+
+            event.preventDefault();
+            void logout().catch(() => {
+              Alert.alert("Uitloggen mislukt.", "Probeer opnieuw.");
+            });
+          },
+        }}
+      />
+      <Tabs.Screen
+        name="register"
+        options={{
+          href: null,
         }}
       />
       <Tabs.Screen

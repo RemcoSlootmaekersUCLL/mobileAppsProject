@@ -1,0 +1,149 @@
+import { View, StyleSheet } from "react-native";
+import { Text } from "../primitives";
+import InputField from "../InputField";
+import { StyledButton } from "../StyledButton";
+import { LoginRequest } from "@/types";
+import { useState } from "react";
+import { router } from "expo-router";
+
+interface LoginFormProps {
+  form: LoginRequest;
+  submitting: boolean;
+  onFieldChange: (field: keyof LoginRequest, value: string) => void;
+  onSubmit: (login: LoginRequest) => Promise<void>;
+}
+
+export default function LoginForm({
+  form,
+  submitting,
+  onFieldChange,
+  onSubmit,
+}: LoginFormProps) {
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit() {
+    setError(null);
+
+    if (!form.email.trim() || !form.password) {
+      setError("Vul alle velden in.");
+      return;
+    }
+
+    try {
+      await onSubmit({
+        ...form,
+        email: form.email.trim(),
+      });
+    } catch {
+      setError("Inloggen mislukt. Controleer je e-mail en wachtwoord.");
+    }
+  }
+  return (
+    <>
+      <View style={styles.brand}>
+        <Text size="xl" weight="bold" align="center">
+          AnoTalks
+        </Text>
+
+        <Text size="sm" align="center">
+          Meld je aan als psycholoog
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <View style={styles.form}>
+          <View style={styles.heading}>
+            <Text size="lg" weight="bold">
+              Welkom terug
+            </Text>
+          </View>
+          <InputField
+            label="E-mailadres"
+            value={form.email}
+            onChangeText={(text) => onFieldChange("email", text)}
+            placeholder="Jouw email"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            testID="email-input"
+          />
+          <InputField
+            label="Wachtwoord"
+            value={form.password}
+            onChangeText={(text) => onFieldChange("password", text)}
+            secureTextEntry
+            autoCapitalize="none"
+            placeholder="Wachtwoord"
+            testID="password-input"
+          />
+          {error ? (
+            <View accessibilityRole="alert" style={styles.error}>
+              <Text size="sm" color="#A8433B">
+                {error}
+              </Text>
+            </View>
+          ) : null}{" "}
+          <StyledButton
+            label="Aanmelden"
+            onPress={handleSubmit}
+            isLoading={submitting}
+            testID="login-button"
+            backgroundColor="#2E6770"
+            textColor="#FFFFFF"
+          />
+          <StyledButton
+            label="Nog geen account?"
+            onPress={() => router.push("/register")}
+            variant="secondary"
+          />
+        </View>
+      </View>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: "#EDF1F3",
+  },
+  flex: {
+    flex: 1,
+  },
+  scroll: {
+    flexGrow: 1,
+    paddingHorizontal: 22,
+    paddingTop: 16,
+    paddingBottom: 28,
+    gap: 16,
+  },
+  brand: {
+    alignItems: "center",
+    gap: 8,
+  },
+  brandMark: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#D3E4E2",
+    elevation: 2,
+  },
+  card: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
+    padding: 18,
+    elevation: 3,
+  },
+  form: {
+    gap: 12,
+  },
+  heading: {
+    gap: 4,
+  },
+  error: {
+    borderRadius: 10,
+    backgroundColor: "#F6E4E1",
+    padding: 12,
+  },
+});

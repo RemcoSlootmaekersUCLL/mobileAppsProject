@@ -1,0 +1,75 @@
+import { useState } from "react";
+import { ScrollView, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { useAuthStore } from "@/state/useAuthStore";
+import Header from "@/components/Header";
+import { LoginRequest } from "@/types";
+import { router } from "expo-router";
+import LoginForm from "@/components/login/LoginForm";
+
+const initialForm: LoginRequest = {
+  email: "",
+  password: "",
+};
+
+export default function LoginPage() {
+  const [form, setForm] = useState(initialForm);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+
+  const login = useAuthStore((state) => state.login);
+
+  function updateField(field: keyof LoginRequest, value: string) {
+    setForm((current) => ({ ...current, [field]: value }));
+  }
+
+  async function handleSubmit(credentials: LoginRequest) {
+    setSubmitting(true);
+    try {
+      await login(credentials.email, credentials.password);
+      router.replace("/");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <SafeAreaView style={styles.safe} edges={["top"]}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <Header />
+        <LoginForm
+          form={form}
+          submitting={submitting}
+          onFieldChange={updateField}
+          onSubmit={handleSubmit}
+        />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: "#EDF1F3",
+  },
+  flex: {
+    flex: 1,
+  },
+  scroll: {
+    flexGrow: 1,
+    paddingHorizontal: 22,
+    paddingTop: 16,
+    paddingBottom: 28,
+    gap: 16,
+  },
+  error: {
+    borderRadius: 10,
+    backgroundColor: "#F6E4E1",
+    padding: 12,
+  },
+});
