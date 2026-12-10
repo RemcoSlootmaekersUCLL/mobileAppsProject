@@ -81,7 +81,7 @@ export default function LoginForm({
                 {error}
               </Text>
             </View>
-          ) : null}{" "}
+          ) : null}
           <StyledButton
             label="Aanmelden"
             onPress={handleSubmit}

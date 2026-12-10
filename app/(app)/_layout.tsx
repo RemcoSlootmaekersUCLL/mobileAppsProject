@@ -82,6 +82,19 @@ export default function AppLayout() {
           href: null,
         }}
       />
+      <Tabs.Screen
+        name="psychologistApplications"
+        options={{
+          title: "Aanmeldingen",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "person-add" : "person-add-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
