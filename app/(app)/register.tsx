@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import RegistrationIntro from "@/components/register/RegistrationIntro";
-import PendingApplicationNotice from "@/components/auth/PendingApplicationNotice";
+import PendingApplicationNotice from "@/components/register/PendingApplicationNotice";
 import { registerPsychologist } from "@/services/registerPsychologistService";
 
 import type { PsychologistRegistration } from "@/types/PsychologistRegistration";
