@@ -1,10 +1,12 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { useAuthStore } from "@/state/useAuthStore";
+import { Alert } from "react-native";
 
 export default function AppLayout() {
-  // Uncomment when you implement Supabase authentication:
-  // const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  // if (!isAuthenticated) return <Redirect href="/login" />;
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const logout = useAuthStore((state) => state.logout);
+
   return (
     <Tabs
       screenOptions={{
@@ -46,27 +48,38 @@ export default function AppLayout() {
       <Tabs.Screen
         name="login"
         options={{
-          title: "Log in",
+          title: isAuthenticated ? "Log uit" : "Log in",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? "person-circle" : "person-circle-outline"}
+              name={
+                isAuthenticated
+                  ? focused
+                    ? "log-out"
+                    : "log-out-outline"
+                  : focused
+                    ? "person-circle"
+                    : "person-circle-outline"
+              }
               size={size}
               color={color}
             />
           ),
         }}
-      ></Tabs.Screen>
+        listeners={{
+          tabPress: (event) => {
+            if (!isAuthenticated) return;
+
+            event.preventDefault();
+            void logout().catch(() => {
+              Alert.alert("Uitloggen mislukt.", "Probeer opnieuw.");
+            });
+          },
+        }}
+      />
       <Tabs.Screen
         name="register"
         options={{
-          title: "Registreer",
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? "log-in" : "log-in-outline"}
-              size={size}
-              color={color}
-            />
-          ),
+          href: null,
         }}
       />
     </Tabs>
