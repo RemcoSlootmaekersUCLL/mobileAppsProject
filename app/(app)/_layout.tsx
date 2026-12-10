@@ -9,6 +9,7 @@ export default function AppLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarHideOnKeyboard: true,
         tabBarActiveTintColor: "#2E6770",
         tabBarInactiveTintColor: "#52626E",
         tabBarStyle: { backgroundColor: "#EDF1F3", borderTopColor: "#C9D4D9" },
@@ -42,6 +43,19 @@ export default function AppLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="login"
+        options={{
+          title: "Log in",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "person-circle" : "person-circle-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      ></Tabs.Screen>
       <Tabs.Screen
         name="register"
         options={{
