@@ -8,6 +8,8 @@ import {
   reviewApplication,
 } from "@/services/adminApplicationsService";
 import type { ApplicationDecision, PsychologistApplication } from "@/types";
+import { useAuthStore } from "@/state/useAuthStore";
+import { Redirect } from "expo-router";
 
 const colors = {
   mist: "#EDF1F3",
@@ -20,7 +22,17 @@ const colors = {
   alertTint: "#F6E4E1",
 };
 
-export default function AdminApplicationsPage() {
+export default function AdminApplicationPage() {
+  const role = useAuthStore((state) => state.user?.role);
+
+  if (role !== "admin") {
+    return <Redirect href={"/"} />;
+  }
+
+  return <AdminApplicationsContent />;
+}
+
+function AdminApplicationsContent() {
   const [applications, setApplications] = useState<PsychologistApplication[]>(
     [],
   );

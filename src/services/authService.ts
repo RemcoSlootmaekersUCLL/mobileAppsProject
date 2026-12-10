@@ -1,4 +1,4 @@
-import type { User } from "../types/User";
+import type { AppRole, User } from "../types/User";
 import { supabase } from "./pingService";
 
 export async function login(email: string, password: string): Promise<User> {
@@ -14,6 +14,9 @@ export async function login(email: string, password: string): Promise<User> {
   }
 
   const metadata = data.user.user_metadata ?? {};
+  const appRole: AppRole = data.user.app_metadata?.app_role;
+  const role =
+    appRole === "admin" || appRole === "psychologist" ? appRole : null;
   const firstName =
     typeof metadata.first_name === "string" ? metadata.first_name.trim() : "";
   const lastName =
@@ -30,6 +33,7 @@ export async function login(email: string, password: string): Promise<User> {
       data.user.email ||
       email.trim(),
     token: data.session.access_token,
+    role,
   };
 }
 
