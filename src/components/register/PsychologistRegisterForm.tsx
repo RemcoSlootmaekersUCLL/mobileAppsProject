@@ -41,7 +41,7 @@ export default function PsychologistRegistrationForm({
 
     const emailPattern: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(form.email)) {
-      setError("Vul een gelding e-emailadres in.");
+      setError("Vul een geldig e-mailadres in.");
       return;
     }
 
