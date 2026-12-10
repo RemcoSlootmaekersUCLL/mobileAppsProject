@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { Text } from "@/components/primitives/Text";
 import { StyledButton } from "@/components/StyledButton";
-import RegistrationTextField from "@/components/auth/RegistrationTextField";
+import InputField from "@/components/InputField";
 import type { PsychologistRegistration } from "@/types/PsychologistRegistration";
 import { useState } from "react";
 
@@ -79,21 +79,21 @@ export default function PsychologistRegistrationForm({
           Gegevens
         </Text>
 
-        <RegistrationTextField
+        <InputField
           label="Voornaam"
           value={form.firstName}
           onChangeText={(text) => onFieldChange("firstName", text)}
           placeholder="Voornaam"
           testID="registration-firstName"
         />
-        <RegistrationTextField
+        <InputField
           label="Achternaam"
           value={form.lastName}
           onChangeText={(text) => onFieldChange("lastName", text)}
           placeholder="Achternaam"
           testID="registration-lastName"
         />
-        <RegistrationTextField
+        <InputField
           label="E-mailadres"
           value={form.email}
           onChangeText={(text) => onFieldChange("email", text)}
@@ -102,14 +102,14 @@ export default function PsychologistRegistrationForm({
           autoCapitalize="none"
           testID="registration-email"
         />
-        <RegistrationTextField
+        <InputField
           label="Inschrijvingsnummer bij de Psychologencommissie"
           value={form.registrationNumber}
           onChangeText={(text) => onFieldChange("registrationNumber", text)}
           placeholder="Registratienummer"
           testID="registration-number"
         />
-        <RegistrationTextField
+        <InputField
           label="Wachtwoord"
           value={form.password}
           onChangeText={(text) => onFieldChange("password", text)}
@@ -118,7 +118,7 @@ export default function PsychologistRegistrationForm({
           placeholder="Wachtwoord"
           testID="registration-password"
         />
-        <RegistrationTextField
+        <InputField
           label="Bevestig wachtwoord"
           value={passwordConfirmation}
           onChangeText={onPasswordConfirmationChange}
