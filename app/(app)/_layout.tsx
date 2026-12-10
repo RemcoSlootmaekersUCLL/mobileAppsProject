@@ -5,6 +5,7 @@ export default function AppLayout() {
   // Uncomment when you implement Supabase authentication:
   // const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   // if (!isAuthenticated) return <Redirect href="/login" />;
+
   return (
     <Tabs
       screenOptions={{
@@ -49,6 +50,19 @@ export default function AppLayout() {
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? "log-in" : "log-in-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="psychologistApplications"
+        options={{
+          title: "Aanmeldingen",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "person-add" : "person-add-outline"}
               size={size}
               color={color}
             />

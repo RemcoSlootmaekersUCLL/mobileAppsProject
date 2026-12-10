@@ -1,3 +1,5 @@
 export type { User } from "./User";
 export type { Item } from "./Item";
 export type { PsychologistRegistration } from "./PsychologistRegistration";
+export type { PsychologistApplication } from "./PsychologistApplication";
+export type { ApplicationDecision } from "./ApplicationDecision";
