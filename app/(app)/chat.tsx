@@ -15,6 +15,7 @@ import type { ChatSnapshot } from "@/types";
 import { ChatHeader } from "@/components/chat/ChatHeader";
 import { ChatMessageList } from "@/components/chat/ChatMessageList";
 import { ChatComposer } from "@/components/chat/ChatComposer";
+import CrisisModal from "@/components/CrisisModal";
 
 export default function ChatScreen() {
   const params = useLocalSearchParams<{
@@ -36,6 +37,7 @@ export default function ChatScreen() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [crisisOpen, setCrisisOpen] = useState(false);
 
   useEffect(() => {
     if (isPsychologist) return;
@@ -176,6 +178,7 @@ export default function ChatScreen() {
         <ChatHeader
           isPsychologist={isPsychologist}
           onBack={() => router.back()}
+          onOpenCrisis={() => setCrisisOpen(true)}
           participantName={chatSnapshot?.participantName ?? null}
         />
 
@@ -196,6 +199,7 @@ export default function ChatScreen() {
           canSend={canSend}
         />
       </KeyboardAvoidingView>
+      <CrisisModal visible={crisisOpen} onClose={() => setCrisisOpen(false)} />
     </SafeAreaView>
   );
 }
