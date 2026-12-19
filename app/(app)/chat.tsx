@@ -13,8 +13,14 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { useChatStore } from "@/state/useChatStore";
-
-import { getMessages, sendMessage, loadGuestToken } from "@/services";
+import { useAuthStore } from "@/state/useAuthStore";
+import {
+  getMessages,
+  getPsychologistMessages,
+  loadGuestToken,
+  sendMessage,
+  sendPsychologistMessage,
+} from "@/services";
 import type { ChatSnapshot } from "@/types";
 
 export default function ChatScreen() {
@@ -24,6 +30,9 @@ export default function ChatScreen() {
   const conversationId = Array.isArray(params.conversationId)
     ? params.conversationId[0]
     : params.conversationId;
+
+  const role = useAuthStore((state) => state.user?.role);
+  const isPsychologist = role === "psychologist";
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
@@ -36,6 +45,8 @@ export default function ChatScreen() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (isPsychologist) return;
+
     let cancelled = false;
 
     async function restoreGuestAccess() {
@@ -62,34 +73,45 @@ export default function ChatScreen() {
     return () => {
       cancelled = true;
     };
-  }, [conversationId]);
+  }, [conversationId, isPsychologist]);
 
   useEffect(() => {
-    if (!conversationId || !guestToken) return;
+    if (!conversationId) {
+      setError("Gesprek niet gevonden.");
+      setLoading(false);
+      return;
+    }
+
+    if (!isPsychologist && !guestToken) return;
 
     let active = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     async function refreshMessages() {
       try {
-        const result = await getMessages(conversationId!, guestToken!);
+        const result = isPsychologist
+          ? await getPsychologistMessages(conversationId!)
+          : await getMessages(conversationId!, guestToken!);
+
         if (active) {
           setChatSnapshot(result);
-          setConnectedConversationId(
-            result.isConnected ? conversationId! : null,
-          );
+          if (!isPsychologist) {
+            setConnectedConversationId(
+              result.isConnected ? conversationId! : null,
+            );
+          }
           setError(null);
-          setLoading(false);
         }
-      } catch {
+      } catch (requestError) {
         if (active) {
+          console.error("Could not load chat messages:", requestError);
           setError(
             "Berichten konden niet geladen worden. We proberen opnieuw.",
           );
-          setLoading(false);
         }
       } finally {
         if (active) {
+          setLoading(false);
           timer = setTimeout(() => void refreshMessages(), 4000);
         }
       }
@@ -101,26 +123,60 @@ export default function ChatScreen() {
       active = false;
       if (timer) clearTimeout(timer);
     };
-  }, [conversationId, guestToken]);
+  }, [conversationId, guestToken, isPsychologist, setConnectedConversationId]);
 
   async function handleSend() {
     const body = draft.trim();
-    if (!body || !conversationId || !guestToken || sending) return;
+
+    if (
+      !body ||
+      !conversationId ||
+      !chatSnapshot ||
+      (!isPsychologist && !guestToken) ||
+      sending
+    ) {
+      return;
+    }
 
     setSending(true);
     setError(null);
 
     try {
-      await sendMessage(conversationId, guestToken, body);
-      const snapshot = await getMessages(conversationId, guestToken);
+      if (isPsychologist) {
+        await sendPsychologistMessage(conversationId, body);
+      } else {
+        await sendMessage(conversationId, guestToken!, body);
+      }
+
+      const snapshot = isPsychologist
+        ? await getPsychologistMessages(conversationId)
+        : await getMessages(conversationId, guestToken!);
+
       setChatSnapshot(snapshot);
-      setConnectedConversationId(snapshot.isConnected ? conversationId : null);
-    } catch {
+
+      if (!isPsychologist) {
+        setConnectedConversationId(
+          snapshot.isConnected ? conversationId : null,
+        );
+      }
+
+      setDraft("");
+    } catch (sendError) {
+      console.error("Could not send chat message:", sendError);
       setError("Bericht verzenden mislukt. Probeer opnieuw.");
     } finally {
       setSending(false);
     }
   }
+
+  const canSend =
+    Boolean(chatSnapshot) && (isPsychologist || Boolean(guestToken));
+
+  const visibleMessages = chatSnapshot
+    ? isPsychologist
+      ? chatSnapshot.messages.filter((m) => m.sender_type !== "system")
+      : chatSnapshot.messages
+    : [];
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -133,28 +189,32 @@ export default function ChatScreen() {
             <Text style={styles.back}>Terug</Text>
           </Pressable>
           <Text style={styles.title}>Gesprek</Text>
-          <Text style={styles.subtitle}>Je gebruikt je anonieme nickname.</Text>
+          <Text style={styles.subtitle}>
+            {isPsychologist
+              ? "Je chat als psycholoog."
+              : "Je gebruikt je anonieme nickname."}
+          </Text>
         </View>
 
         {loading ? (
           <ActivityIndicator style={styles.loader} color="#2E6770" />
-        ) : (
+        ) : chatSnapshot ? (
           <FlatList
             style={styles.list}
             contentContainerStyle={styles.messageList}
-            data={chatSnapshot!.messages}
+            data={visibleMessages}
             keyExtractor={(item) => item.id}
             keyboardShouldPersistTaps="handled"
             renderItem={({ item }) => {
-              const isVisitor = item.sender_type === "visitor";
+              const isOwnMessage = isPsychologist
+                ? item.sender_type === "psychologist"
+                : item.sender_type === "visitor";
 
               return (
                 <View
                   style={[
                     styles.bubble,
-                    isVisitor
-                      ? styles.visitorBubble
-                      : styles.psychologistBubble,
+                    isOwnMessage ? styles.ownBubble : styles.otherBubble,
                   ]}
                 >
                   <Text style={styles.messageText}>{item.body}</Text>
@@ -167,9 +227,13 @@ export default function ChatScreen() {
               </Text>
             }
           />
+        ) : (
+          <Text style={styles.error}>
+            {error ?? "Gesprek kon niet worden geladen."}
+          </Text>
         )}
 
-        {error && <Text style={styles.error}>{error}</Text>}
+        {error && chatSnapshot && <Text style={styles.error}>{error}</Text>}
 
         <View style={styles.composer}>
           <TextInput
@@ -179,14 +243,14 @@ export default function ChatScreen() {
             placeholder="Typ een bericht..."
             multiline
             maxLength={4000}
-            editable={!sending && Boolean(guestToken)}
+            editable={!sending && canSend}
           />
           <Pressable
             onPress={() => void handleSend()}
-            disabled={sending || !draft.trim() || !guestToken}
+            disabled={sending || !draft.trim() || !canSend}
             style={[
               styles.sendButton,
-              (sending || !draft.trim() || !guestToken) && styles.disabled,
+              (sending || !draft.trim() || !canSend) && styles.disabled,
             ]}
             accessibilityRole="button"
             accessibilityLabel="Verstuur bericht"
@@ -214,11 +278,11 @@ const styles = StyleSheet.create({
   list: { flex: 1 },
   messageList: { padding: 16, gap: 10, flexGrow: 1 },
   bubble: { maxWidth: "82%", padding: 12, borderRadius: 16 },
-  visitorBubble: {
+  ownBubble: {
     alignSelf: "flex-end",
     backgroundColor: "#D3E4E2",
   },
-  psychologistBubble: {
+  otherBubble: {
     alignSelf: "flex-start",
     backgroundColor: "#FFFFFF",
   },

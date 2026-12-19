@@ -10,6 +10,8 @@ import ExtraHomeInfo from "@/components/HomePage/ExtraHomeInfo";
 import { useOnline } from "@/hooks/useOnline";
 import { createGuestConversation, saveGuestAccess } from "@/services";
 import { router } from "expo-router";
+import { useAuthStore } from "@/state/useAuthStore";
+import PsychologistDashboard from "@/components/psychologist/PsychologistDashboard";
 
 const ADJECTIVES = [
   "Stille",
@@ -63,7 +65,16 @@ type Props = {
   psychologistsOnline?: number;
 };
 
-export default function HomeScreen({ psychologistsOnline = 0 }: Props) {
+export default function HomeScreen(props: Props) {
+  const role = useAuthStore((state) => state.user?.role);
+  if (role === "psychologist") {
+    return <PsychologistDashboard />;
+  }
+
+  return <VisitorHomeScreen {...props} />;
+}
+
+function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
   const [nickname, setNickname] = useState("");
   const [crisisOpen, setCrisisOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);

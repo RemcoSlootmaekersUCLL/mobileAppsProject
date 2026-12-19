@@ -107,7 +107,12 @@ export default function AppLayout() {
       <Tabs.Screen
         name="chat"
         options={{
-          href: connectedConversationId ? "/chat" : null,
+          href: connectedConversationId
+            ? {
+                pathname: "/chat",
+                params: { conversationId: connectedConversationId },
+              }
+            : null,
           title: "Chat",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
