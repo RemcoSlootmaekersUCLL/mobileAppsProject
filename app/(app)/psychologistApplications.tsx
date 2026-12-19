@@ -3,23 +3,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useCallback, useEffect, useState } from "react";
 import Header from "@/components/Header";
 import ApplicationOverview from "@/components/admin/ApplicationOverview";
-import {
-  listPendingApplications,
-  reviewApplication,
-} from "@/services/adminApplicationsService";
+import { listPendingApplications, reviewApplication } from "@/services";
 import type { ApplicationDecision, PsychologistApplication } from "@/types";
 import { useAuthStore } from "@/state/useAuthStore";
 import { Redirect } from "expo-router";
 
 const colors = {
   mist: "#EDF1F3",
-  ink: "#1B2A35",
-  inkSoft: "#52626E",
-  lake: "#2E6770",
-  line: "#C9D4D9",
-  white: "#FFFFFF",
-  alert: "#A8433B",
-  alertTint: "#F6E4E1",
 };
 
 export default function AdminApplicationPage() {

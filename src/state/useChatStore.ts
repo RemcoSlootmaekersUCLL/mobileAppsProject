@@ -1,0 +1,11 @@
+import { create } from "zustand";
+
+interface ChatState {
+  connectedConversationId: string | null;
+  setConnectedConversationId: (id: string | null) => void;
+}
+
+export const useChatStore = create<ChatState>((set) => ({
+  connectedConversationId: null,
+  setConnectedConversationId: (id) => set({ connectedConversationId: id }),
+}));
