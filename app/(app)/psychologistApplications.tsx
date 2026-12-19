@@ -10,13 +10,6 @@ import { Redirect } from "expo-router";
 
 const colors = {
   mist: "#EDF1F3",
-  ink: "#1B2A35",
-  inkSoft: "#52626E",
-  lake: "#2E6770",
-  line: "#C9D4D9",
-  white: "#FFFFFF",
-  alert: "#A8433B",
-  alertTint: "#F6E4E1",
 };
 
 export default function AdminApplicationPage() {
