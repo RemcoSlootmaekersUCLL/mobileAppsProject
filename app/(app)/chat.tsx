@@ -165,11 +165,7 @@ export default function ChatScreen() {
   const canSend =
     Boolean(chatSnapshot) && (isPsychologist || Boolean(guestToken));
 
-  const visibleMessages = chatSnapshot
-    ? isPsychologist
-      ? chatSnapshot.messages.filter((m) => m.sender_type !== "system")
-      : chatSnapshot.messages
-    : [];
+  const visibleMessages = chatSnapshot?.messages ?? [];
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -180,6 +176,7 @@ export default function ChatScreen() {
         <ChatHeader
           isPsychologist={isPsychologist}
           onBack={() => router.back()}
+          participantName={chatSnapshot?.participantName ?? null}
         />
 
         <ChatMessageList
@@ -188,6 +185,7 @@ export default function ChatScreen() {
           messages={visibleMessages}
           isPsychologist={isPsychologist}
           error={error}
+          participantName={chatSnapshot?.participantName ?? null}
         />
 
         <ChatComposer

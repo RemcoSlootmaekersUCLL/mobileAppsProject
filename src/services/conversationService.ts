@@ -39,7 +39,12 @@ function parseChatSnapshot(value: unknown): ChatSnapshot {
     throw new Error("De server stuurde ongeldige berichten terug.");
   }
 
-  return { messages, isConnected: value.isConnected };
+  const participantName = value.participantName;
+  if (typeof participantName !== "string" && participantName !== null) {
+    throw new Error("De server stuurde geen geldige deelnemersnaam terug.");
+  }
+
+  return { messages, isConnected: value.isConnected, participantName };
 }
 
 export async function createGuestConversation(
@@ -72,15 +77,7 @@ export async function getMessages(
   });
 
   if (error) throw error;
-  if (
-    !data ||
-    !Array.isArray(data.messages) ||
-    typeof data.isConnected !== "boolean"
-  ) {
-    throw new Error("Ongeldig 'berichten' antwoord van de server.");
-  }
-
-  return data;
+  return parseChatSnapshot(data);
 }
 
 export async function sendMessage(

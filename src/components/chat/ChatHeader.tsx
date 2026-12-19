@@ -3,15 +3,23 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 interface ChatHeaderProps {
   isPsychologist: boolean;
   onBack: () => void;
+  participantName: string | null;
 }
 
-export function ChatHeader({ isPsychologist, onBack }: ChatHeaderProps) {
+export function ChatHeader({
+  isPsychologist,
+  onBack,
+  participantName,
+}: ChatHeaderProps) {
   return (
     <View style={styles.header}>
       <Pressable onPress={onBack} accessibilityRole="button">
         <Text style={styles.back}>Terug</Text>
       </Pressable>
-      <Text style={styles.title}>Gesprek</Text>
+      <Text style={styles.title}>
+        {participantName ??
+          (isPsychologist ? "Bezoeker" : "Wachten op psycholoog")}
+      </Text>
       <Text style={styles.subtitle}>
         {isPsychologist
           ? "Je chat als psycholoog."

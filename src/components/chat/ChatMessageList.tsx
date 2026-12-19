@@ -13,6 +13,7 @@ interface ChatMessageListProps {
   messages: ChatMessage[];
   isPsychologist: boolean;
   error: string | null;
+  participantName: string | null;
 }
 
 export function ChatMessageList({
@@ -21,6 +22,7 @@ export function ChatMessageList({
   messages,
   isPsychologist,
   error,
+  participantName,
 }: ChatMessageListProps) {
   if (loading) {
     return <ActivityIndicator style={styles.loader} color="#2E6770" />;
@@ -43,9 +45,16 @@ export function ChatMessageList({
         keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => {
+          const isSystem = item.sender_type === "system";
           const isOwnMessage = isPsychologist
             ? item.sender_type === "psychologist"
             : item.sender_type === "visitor";
+
+          const senderLabel = isSystem
+            ? "[Systeem]"
+            : isOwnMessage
+              ? "Jij"
+              : `${participantName ?? (isPsychologist ? "Bezoeker" : "Psycholoog")}`;
 
           return (
             <View
@@ -54,6 +63,7 @@ export function ChatMessageList({
                 isOwnMessage ? styles.ownBubble : styles.otherBubble,
               ]}
             >
+              <Text style={styles.sender}>{senderLabel}</Text>
               <Text style={styles.messageText}>{item.body}</Text>
             </View>
           );
@@ -92,5 +102,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 12,
     marginBottom: 10,
     borderRadius: 8,
+  },
+  sender: {
+    color: "#52626E",
+    fontSize: 12,
   },
 });
