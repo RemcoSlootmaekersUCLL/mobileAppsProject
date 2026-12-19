@@ -6,3 +6,5 @@ export type { PsychologistApplication } from "./PsychologistApplication";
 export type { ApplicationDecision } from "./ApplicationDecision";
 export type { CreateConversationInput } from "./CreateConversationInput";
 export type { CreateConversationResponse } from "./CreateConversationResponse";
+export type { ChatMessage } from "./ChatMessage";
+export type { ChatSnapshot } from "./ChatSnapshot";

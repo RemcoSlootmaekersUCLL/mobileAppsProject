@@ -1,4 +1,8 @@
-import { CreateConversationInput, CreateConversationResponse } from "@/types";
+import {
+  ChatSnapshot,
+  CreateConversationInput,
+  CreateConversationResponse,
+} from "@/types";
 import { supabase } from "./pingService";
 
 export async function createGuestConversation(
@@ -22,10 +26,24 @@ export async function createGuestConversation(
   return data;
 }
 
-export async function getMessages(conversationId: string, guestToken: string) {
-  await supabase.functions.invoke("get-messages", {
+export async function getMessages(
+  conversationId: string,
+  guestToken: string,
+): Promise<ChatSnapshot> {
+  const { data, error } = await supabase.functions.invoke("get-messages", {
     body: { conversationId, guestToken },
   });
+
+  if (error) throw error;
+  if (
+    !data ||
+    !Array.isArray(data.messages) ||
+    typeof data.isConnected !== "boolean"
+  ) {
+    throw new Error("Ongeldig 'berichten' antwoord van de server.");
+  }
+
+  return data;
 }
 
 export async function sendMessage(
@@ -33,7 +51,9 @@ export async function sendMessage(
   guestToken: string,
   message: string,
 ) {
-  await supabase.functions.invoke("send-message", {
+  const { error } = await supabase.functions.invoke("send-message", {
     body: { conversationId, guestToken, body: message },
   });
+
+  if (error) throw error;
 }
