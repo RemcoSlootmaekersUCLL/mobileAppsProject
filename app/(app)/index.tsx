@@ -8,6 +8,8 @@ import Header from "@/components/Header";
 import HomeIntro from "@/components/HomePage/HomeIntro";
 import ExtraHomeInfo from "@/components/HomePage/ExtraHomeInfo";
 import { useOnline } from "@/hooks/useOnline";
+import { createGuestConversation, saveGuestAccess } from "@/services";
+import { router } from "expo-router";
 
 const ADJECTIVES = [
   "Stille",
@@ -65,6 +67,8 @@ export default function HomeScreen({ psychologistsOnline = 0 }: Props) {
   const [nickname, setNickname] = useState("");
   const [crisisOpen, setCrisisOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  const [starting, setStarting] = useState<boolean>(false);
+  const [startError, setStartError] = useState<string | null>(null);
 
   useEffect(() => {
     setNickname(makeNickname());
@@ -72,9 +76,30 @@ export default function HomeScreen({ psychologistsOnline = 0 }: Props) {
 
   const online = useOnline();
 
-  function startConversation() {
-    // TODO: make transition to the queue
-    return true;
+  async function startConversation() {
+    if (!selectedTopic || !nickname || starting) return;
+
+    setStarting(true);
+    setStartError(null);
+
+    try {
+      const conversation = await createGuestConversation({
+        nickname,
+        topic: selectedTopic,
+      });
+
+      await saveGuestAccess(conversation);
+      router.push({
+        pathname: "/chat",
+        params: { conversationId: conversation.conversationId },
+      });
+    } catch {
+      setStartError(
+        "Het gesprek kon niet gestart worden. Probeer het opnieuw.",
+      );
+    } finally {
+      setStarting(false);
+    }
   }
 
   const availability =
