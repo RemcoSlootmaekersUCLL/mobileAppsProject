@@ -2,11 +2,15 @@ import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "@/state/useAuthStore";
 import { Alert } from "react-native";
+import { useChatStore } from "@/state/useChatStore";
 
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const logout = useAuthStore((state) => state.logout);
   const role = useAuthStore((state) => state.user?.role);
+  const connectedConversationId = useChatStore(
+    (state) => state.connectedConversationId,
+  );
 
   return (
     <Tabs
@@ -99,10 +103,19 @@ export default function AppLayout() {
           },
         }}
       />
+      <Tabs.Screen name="register" options={{ href: null }} />
       <Tabs.Screen
-        name="register"
+        name="chat"
         options={{
-          href: null,
+          href: connectedConversationId ? "/chat" : null,
+          title: "Chat",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "chatbubbles" : "chatbubbles-outline"}
+              size={size}
+              color={color}
+            />
+          ),
         }}
       />
     </Tabs>

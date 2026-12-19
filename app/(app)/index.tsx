@@ -77,10 +77,17 @@ export default function HomeScreen({ psychologistsOnline = 0 }: Props) {
   const online = useOnline();
 
   async function startConversation() {
-    if (!selectedTopic || !nickname || starting) return;
+    if (!selectedTopic) {
+      setStartError("Je hebt geen categorie geselecteerd.");
+      return;
+    }
+
+    if (!nickname || starting) return;
 
     setStarting(true);
     setStartError(null);
+
+    let stage = "create-conversation";
 
     try {
       const conversation = await createGuestConversation({
@@ -88,12 +95,16 @@ export default function HomeScreen({ psychologistsOnline = 0 }: Props) {
         topic: selectedTopic,
       });
 
+      stage = "save-guest-access";
       await saveGuestAccess(conversation);
+
+      stage = "navigate-to-chat";
       router.push({
         pathname: "/chat",
         params: { conversationId: conversation.conversationId },
       });
-    } catch {
+    } catch (error) {
+      console.error(`Conversation startup failed at ${stage}`, error);
       setStartError(
         "Het gesprek kon niet gestart worden. Probeer het opnieuw.",
       );
@@ -125,6 +136,10 @@ export default function HomeScreen({ psychologistsOnline = 0 }: Props) {
             onChange={setSelectedTopic}
           />
         </View>
+
+        {startError && (
+          <Text style={[styles.error, { marginBottom: 10 }]}>{startError}</Text>
+        )}
         {/* Main action */}
         <StyledButton
           label={online === false ? "Je bent offline" : "Start een gesprek"}
@@ -178,5 +193,10 @@ const styles = StyleSheet.create({
     backgroundColor: "#EDF1F3",
     borderTopWidth: 1,
     borderTopColor: "#C9D4D9",
+  },
+  error: {
+    backgroundColor: color.alertTint,
+    borderRadius: 10,
+    padding: 12,
   },
 });
