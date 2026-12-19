@@ -1,5 +1,15 @@
+import { useEffect, useRef, useState } from "react";
 import { Text } from "./primitives"; // adjust to your path
-import { Linking, Modal, Pressable, StyleSheet, View } from "react-native";
+import {
+  Animated,
+  Easing,
+  Linking,
+  Modal,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from "react-native";
 
 const CRISIS_LINES = [
   {
@@ -25,49 +35,125 @@ type Props = {
 };
 
 const CrisisModal = ({ visible, onClose }: Props) => {
+  const { height } = useWindowDimensions();
+  const [mounted, setMounted] = useState(visible);
+  const hasOpened = useRef(false);
+  const backdropOpacity = useRef(new Animated.Value(0)).current;
+  const sheetTranslateY = useRef(new Animated.Value(height)).current;
+
+  useEffect(() => {
+    let animation: Animated.CompositeAnimation | undefined;
+    let frame: number | undefined;
+
+    if (visible) {
+      hasOpened.current = true;
+      setMounted(true);
+      backdropOpacity.setValue(0);
+      sheetTranslateY.setValue(height);
+
+      // Start after the Modal has mounted.
+      frame = requestAnimationFrame(() => {
+        animation = Animated.parallel([
+          Animated.timing(backdropOpacity, {
+            toValue: 1,
+            duration: 220,
+            useNativeDriver: true,
+          }),
+          Animated.timing(sheetTranslateY, {
+            toValue: 0,
+            duration: 400,
+            easing: Easing.out(Easing.cubic),
+            useNativeDriver: true,
+          }),
+        ]);
+        animation.start();
+      });
+    } else {
+      if (!hasOpened.current) return;
+
+      animation = Animated.parallel([
+        Animated.timing(backdropOpacity, {
+          toValue: 0,
+          duration: 180,
+          useNativeDriver: true,
+        }),
+        Animated.timing(sheetTranslateY, {
+          toValue: height,
+          duration: 300,
+          easing: Easing.in(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]);
+      animation.start(({ finished }) => {
+        if (finished) setMounted(false);
+      });
+    }
+
+    return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      animation?.stop();
+    };
+  }, [visible, height, backdropOpacity, sheetTranslateY]);
+
   return (
     <Modal
-      visible={visible}
+      visible={mounted}
       transparent
-      animationType="slide"
+      animationType="none"
       onRequestClose={onClose}
     >
-      <Pressable style={styles.backdrop} onPress={onClose} />
-      <View style={styles.sheet}>
-        <View style={styles.sheetHeader}>
-          <Text size="xl" weight="bold">
-            Je hoeft niet te wachten op een gesprek.
-          </Text>
-          <Text size="md">Deze nummers zijn gratis. Klik om te bellen.</Text>
-        </View>
-
-        {CRISIS_LINES.map((line) => (
-          <Pressable
-            key={line.number}
-            onPress={() => Linking.openURL(`tel:${line.number}`)}
-            accessibilityRole="button"
-            accessibilityLabel={`Bel ${line.name} op ${line.number}`}
-            style={({ pressed }) => [styles.lineRow, pressed && styles.pressed]}
-          >
-            <View style={styles.lineInfo}>
-              <Text size="lg" weight="bold">
-                {line.name}
-              </Text>
-              <Text size="sm">{line.note}</Text>
-            </View>
-            <Text size="xl" weight="bold">
-              {line.number}
-            </Text>
-          </Pressable>
-        ))}
-
-        <Pressable
-          onPress={onClose}
-          accessibilityRole="button"
-          style={styles.sheetClose}
+      <View style={styles.overlay}>
+        <Animated.View
+          pointerEvents="box-none"
+          style={[styles.backdrop, { opacity: backdropOpacity }]}
         >
-          <Text size="lg">Sluiten</Text>
-        </Pressable>
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+        </Animated.View>
+
+        <Animated.View
+          style={[
+            styles.sheet,
+            { transform: [{ translateY: sheetTranslateY }] },
+          ]}
+        >
+          <View style={styles.sheetHeader}>
+            <Text size="xl" weight="bold">
+              Je hoeft niet te wachten op een gesprek.
+            </Text>
+            <Text size="md">Deze nummers zijn gratis. Klik om te bellen.</Text>
+          </View>
+
+          {CRISIS_LINES.map((line) => (
+            <Pressable
+              key={line.number}
+              onPress={() => Linking.openURL(`tel:${line.number}`)}
+              accessibilityRole="button"
+              accessibilityLabel={`Bel ${line.name} op ${line.number}`}
+              style={({ pressed }) => [
+                styles.lineRow,
+                pressed && styles.pressed,
+              ]}
+            >
+              <View style={styles.lineInfo}>
+                <Text size="lg" weight="bold">
+                  {line.name}
+                </Text>
+                <Text size="sm">{line.note}</Text>
+              </View>
+              <Text size="xl" weight="bold">
+                {line.number}
+              </Text>
+            </Pressable>
+          ))}
+
+          <Pressable
+            onPress={onClose}
+            accessibilityRole="button"
+            style={styles.sheetClose}
+          >
+            <Text size="lg">Sluiten</Text>
+          </Pressable>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -75,7 +161,6 @@ const CrisisModal = ({ visible, onClose }: Props) => {
 
 const styles = StyleSheet.create({
   pressed: { opacity: 0.75 },
-  backdrop: { flex: 1, backgroundColor: "rgba(27, 42, 53, 0.45)" },
   sheet: {
     backgroundColor: "#EDF1F3",
     borderTopLeftRadius: 26,
@@ -96,6 +181,14 @@ const styles = StyleSheet.create({
   },
   lineInfo: { flex: 1, paddingRight: 12 },
   sheetClose: { alignItems: "center", paddingVertical: 14, marginTop: 4 },
+  overlay: {
+    flex: 1,
+    justifyContent: "flex-end",
+  },
+  backdrop: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(27, 42, 53, 0.45)",
+  },
 });
 
 export default CrisisModal;
