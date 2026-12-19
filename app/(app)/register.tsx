@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import RegistrationIntro from "@/components/register/RegistrationIntro";
 import PendingApplicationNotice from "@/components/register/PendingApplicationNotice";
-import { registerPsychologist } from "@/services/registerPsychologistService";
+import { registerPsychologist } from "@/services";
 
 import type { PsychologistRegistration } from "@/types/PsychologistRegistration";
 import Header from "@/components/Header";

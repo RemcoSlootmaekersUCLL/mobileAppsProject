@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import { login as loginService, logout as logoutService } from '../services/authService';
-import type { User } from '../types/User';
+import { create } from "zustand";
+import { login as loginService, logout as logoutService } from "../services";
+import type { User } from "../types/User";
 
 interface AuthState {
   user: User | null;

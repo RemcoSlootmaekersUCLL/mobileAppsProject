@@ -3,10 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useCallback, useEffect, useState } from "react";
 import Header from "@/components/Header";
 import ApplicationOverview from "@/components/admin/ApplicationOverview";
-import {
-  listPendingApplications,
-  reviewApplication,
-} from "@/services/adminApplicationsService";
+import { listPendingApplications, reviewApplication } from "@/services";
 import type { ApplicationDecision, PsychologistApplication } from "@/types";
 import { useAuthStore } from "@/state/useAuthStore";
 import { Redirect } from "expo-router";

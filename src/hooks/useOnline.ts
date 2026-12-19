@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ping } from "@/services/pingService";
+import { ping } from "@/services";
 import { Platform } from "react-native";
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
