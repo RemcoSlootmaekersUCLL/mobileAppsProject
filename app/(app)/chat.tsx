@@ -1,15 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  FlatList,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { useChatStore } from "@/state/useChatStore";
@@ -22,6 +12,9 @@ import {
   sendPsychologistMessage,
 } from "@/services";
 import type { ChatSnapshot } from "@/types";
+import { ChatHeader } from "@/components/chat/ChatHeader";
+import { ChatMessageList } from "@/components/chat/ChatMessageList";
+import { ChatComposer } from "@/components/chat/ChatComposer";
 
 export default function ChatScreen() {
   const params = useLocalSearchParams<{
@@ -184,80 +177,26 @@ export default function ChatScreen() {
         style={styles.container}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <View style={styles.header}>
-          <Pressable onPress={() => router.back()} accessibilityRole="button">
-            <Text style={styles.back}>Terug</Text>
-          </Pressable>
-          <Text style={styles.title}>Gesprek</Text>
-          <Text style={styles.subtitle}>
-            {isPsychologist
-              ? "Je chat als psycholoog."
-              : "Je gebruikt je anonieme nickname."}
-          </Text>
-        </View>
+        <ChatHeader
+          isPsychologist={isPsychologist}
+          onBack={() => router.back()}
+        />
 
-        {loading ? (
-          <ActivityIndicator style={styles.loader} color="#2E6770" />
-        ) : chatSnapshot ? (
-          <FlatList
-            style={styles.list}
-            contentContainerStyle={styles.messageList}
-            data={visibleMessages}
-            keyExtractor={(item) => item.id}
-            keyboardShouldPersistTaps="handled"
-            renderItem={({ item }) => {
-              const isOwnMessage = isPsychologist
-                ? item.sender_type === "psychologist"
-                : item.sender_type === "visitor";
+        <ChatMessageList
+          loading={loading}
+          hasSnapshot={Boolean(chatSnapshot)}
+          messages={visibleMessages}
+          isPsychologist={isPsychologist}
+          error={error}
+        />
 
-              return (
-                <View
-                  style={[
-                    styles.bubble,
-                    isOwnMessage ? styles.ownBubble : styles.otherBubble,
-                  ]}
-                >
-                  <Text style={styles.messageText}>{item.body}</Text>
-                </View>
-              );
-            }}
-            ListEmptyComponent={
-              <Text style={styles.empty}>
-                Nog geen berichten. Je kan het gesprek starten.
-              </Text>
-            }
-          />
-        ) : (
-          <Text style={styles.error}>
-            {error ?? "Gesprek kon niet worden geladen."}
-          </Text>
-        )}
-
-        {error && chatSnapshot && <Text style={styles.error}>{error}</Text>}
-
-        <View style={styles.composer}>
-          <TextInput
-            style={styles.input}
-            value={draft}
-            onChangeText={setDraft}
-            placeholder="Typ een bericht..."
-            multiline
-            maxLength={4000}
-            editable={!sending && canSend}
-          />
-          <Pressable
-            onPress={() => void handleSend()}
-            disabled={sending || !draft.trim() || !canSend}
-            style={[
-              styles.sendButton,
-              (sending || !draft.trim() || !canSend) && styles.disabled,
-            ]}
-            accessibilityRole="button"
-            accessibilityLabel="Verstuur bericht"
-          >
-            <Text style={styles.sendText}>{sending ? "..." : "Verstuur"}</Text>
-          </Pressable>
-        </View>
+        <ChatComposer
+          draft={draft}
+          onDraftChange={setDraft}
+          onSend={() => void handleSend()}
+          sending={sending}
+          canSend={canSend}
+        />
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -266,58 +205,4 @@ export default function ChatScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: "#EDF1F3" },
   container: { flex: 1 },
-  header: {
-    padding: 18,
-    borderBottomWidth: 1,
-    borderBottomColor: "#C9D4D9",
-  },
-  back: { color: "#2E6770", marginBottom: 8 },
-  title: { color: "#1B2A35", fontSize: 22, fontWeight: "600" },
-  subtitle: { color: "#52626E", marginTop: 4 },
-  loader: { flex: 1 },
-  list: { flex: 1 },
-  messageList: { padding: 16, gap: 10, flexGrow: 1 },
-  bubble: { maxWidth: "82%", padding: 12, borderRadius: 16 },
-  ownBubble: {
-    alignSelf: "flex-end",
-    backgroundColor: "#D3E4E2",
-  },
-  otherBubble: {
-    alignSelf: "flex-start",
-    backgroundColor: "#FFFFFF",
-  },
-  messageText: { color: "#1B2A35", fontSize: 16 },
-  empty: { color: "#52626E", textAlign: "center", marginTop: 24 },
-  error: {
-    color: "#A8433B",
-    backgroundColor: "#F6E4E1",
-    padding: 10,
-    marginHorizontal: 12,
-    marginBottom: 10,
-    borderRadius: 8,
-  },
-  composer: {
-    flexDirection: "row",
-    alignItems: "flex-end",
-    gap: 8,
-    padding: 12,
-    borderTopWidth: 1,
-    borderTopColor: "#C9D4D9",
-  },
-  input: {
-    flex: 1,
-    maxHeight: 120,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
-    padding: 12,
-    color: "#1B2A35",
-  },
-  sendButton: {
-    backgroundColor: "#2E6770",
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 12,
-  },
-  disabled: { opacity: 0.5 },
-  sendText: { color: "#FFFFFF", fontWeight: "600" },
 });

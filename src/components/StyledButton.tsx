@@ -1,9 +1,10 @@
 import { Pressable, StyleSheet } from "react-native";
 import { Spinner } from "./primitives/Spinner";
 import { Text } from "./primitives/Text";
+import { ReactNode } from "react";
 
 interface StyledButtonProps {
-  label: string;
+  label: ReactNode;
   onPress: () => void;
   variant?: "primary" | "secondary";
   backgroundColor?: string;
@@ -11,6 +12,7 @@ interface StyledButtonProps {
   isLoading?: boolean;
   testID?: string;
   disabled?: boolean;
+  accessibilityLabel?: string;
 }
 
 export function StyledButton({
@@ -22,6 +24,7 @@ export function StyledButton({
   isLoading = false,
   testID,
   disabled = false,
+  accessibilityLabel,
 }: StyledButtonProps) {
   const isDisabled = disabled || isLoading;
 
@@ -38,13 +41,17 @@ export function StyledButton({
         disabled && styles.disabled,
       ]}
       testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
     >
       {isLoading ? (
         <Spinner size="small" />
-      ) : (
+      ) : typeof label === "string" ? (
         <Text size="lg" weight="medium" color={textColor}>
           {label}
         </Text>
+      ) : (
+        label
       )}
     </Pressable>
   );
@@ -55,6 +62,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 16,
+    paddingHorizontal: 10,
     borderRadius: 14,
   },
   primary: {},
