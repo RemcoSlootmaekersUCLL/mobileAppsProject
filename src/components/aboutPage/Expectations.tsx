@@ -1,10 +1,6 @@
-import { StyleSheet, View, Text, Platform } from "react-native";
-
-const serif = Platform.select({
-  ios: "Georgia",
-  android: "serif",
-  default: "serif",
-});
+import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
+import { StyleSheet, View, Text } from "react-native";
 
 const EXPECTATIONS = [
   {
@@ -54,23 +50,22 @@ const Expectations = () => {
 };
 
 const styles = StyleSheet.create({
-  title: { fontFamily: serif, fontSize: 22, color: "#1B2A35" },
-  list: { marginTop: 8 },
+  title: { fontSize: 22, color: color.ink },
+  list: { marginTop: spacing.sm },
 
-  item: { paddingVertical: 18 },
-  divider: { borderTopWidth: 1, borderTopColor: "#C9D4D9" },
+  item: { paddingVertical: spacing.md },
+  divider: { borderTopWidth: 1, borderTopColor: color.line },
 
   itemTitle: {
-    fontFamily: serif,
     fontSize: 18,
-    lineHeight: 24,
-    color: "#1B2A35",
+    lineHeight: spacing.lg,
+    color: color.ink,
   },
   itemBody: {
     fontSize: 15,
-    lineHeight: 23,
-    color: "#52626E",
-    marginTop: 6,
+    lineHeight: spacing.lg,
+    color: color.muted,
+    marginTop: spacing.sm,
   },
 });
 

@@ -6,6 +6,10 @@ import {
   View,
 } from "react-native";
 import type { ChatMessage } from "@/types";
+import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
+import { useCallback, useRef } from "react";
+import { useFocusEffect } from "expo-router";
 
 interface ChatMessageListProps {
   loading: boolean;
@@ -24,8 +28,22 @@ export function ChatMessageList({
   error,
   participantName,
 }: ChatMessageListProps) {
+  const listRef = useRef<FlatList<ChatMessage>>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (loading || !hasSnapshot) return;
+
+      const timer = setTimeout(() => {
+        listRef.current?.scrollToEnd({ animated: false });
+      }, 100);
+
+      return () => clearTimeout(timer);
+    }, [loading, hasSnapshot, messages.length]),
+  );
+
   if (loading) {
-    return <ActivityIndicator style={styles.loader} color="#2E6770" />;
+    return <ActivityIndicator style={styles.loader} color={color.muted} />;
   }
 
   if (!hasSnapshot) {
@@ -39,11 +57,17 @@ export function ChatMessageList({
   return (
     <View style={styles.container}>
       <FlatList
+        ref={listRef}
         style={styles.list}
         contentContainerStyle={styles.messageList}
         data={messages}
         keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"
+        onContentSizeChange={() => {
+          setTimeout(() => {
+            listRef.current?.scrollToEnd({ animated: false });
+          }, 100);
+        }}
         renderItem={({ item }) => {
           const isSystem = item.sender_type === "system";
           const isOwnMessage = isPsychologist
@@ -83,28 +107,33 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   loader: { flex: 1 },
   list: { flex: 1 },
-  messageList: { padding: 16, gap: 10, flexGrow: 1 },
-  bubble: { maxWidth: "82%", padding: 12, borderRadius: 16 },
+  messageList: {
+    padding: spacing.md,
+    gap: 10,
+    flexGrow: 1,
+    justifyContent: "flex-end",
+  },
+  bubble: { maxWidth: "82%", padding: spacing.sm, borderRadius: 16 },
   ownBubble: {
     alignSelf: "flex-end",
-    backgroundColor: "#D3E4E2",
+    backgroundColor: color.primarySoft,
   },
   otherBubble: {
     alignSelf: "flex-start",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: color.surface,
   },
-  messageText: { color: "#1B2A35", fontSize: 16 },
-  empty: { color: "#52626E", textAlign: "center", marginTop: 24 },
+  messageText: { color: color.ink, fontSize: 16 },
+  empty: { color: color.muted, textAlign: "center", marginTop: spacing.lg },
   error: {
-    color: "#A8433B",
-    backgroundColor: "#F6E4E1",
-    padding: 10,
-    marginHorizontal: 12,
-    marginBottom: 10,
+    color: color.alert,
+    backgroundColor: color.alertSoft,
+    padding: spacing.sm,
+    marginHorizontal: spacing.md,
+    marginBottom: spacing.sm,
     borderRadius: 8,
   },
   sender: {
-    color: "#52626E",
+    color: color.muted,
     fontSize: 12,
   },
 });
