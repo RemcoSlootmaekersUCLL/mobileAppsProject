@@ -7,6 +7,8 @@ import Header from "@/components/Header";
 import { LoginRequest } from "@/types";
 import { router } from "expo-router";
 import LoginForm from "@/components/login/LoginForm";
+import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 const initialForm: LoginRequest = {
   email: "",
@@ -55,21 +57,21 @@ export default function LoginPage() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: "#EDF1F3",
+    backgroundColor: color.canvas,
   },
   flex: {
     flex: 1,
   },
   scroll: {
     flexGrow: 1,
-    paddingHorizontal: 22,
-    paddingTop: 16,
-    paddingBottom: 28,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
     gap: 16,
   },
   error: {
     borderRadius: 10,
-    backgroundColor: "#F6E4E1",
-    padding: 12,
+    backgroundColor: color.alertSoft,
+    padding: spacing.md,
   },
 });

@@ -2,16 +2,8 @@ import { StyleSheet, View } from "react-native";
 import { StyledButton } from "@/components/StyledButton";
 import { Text } from "@/components/primitives/Text";
 import type { ApplicationDecision, PsychologistApplication } from "@/types";
-
-const colors = {
-  ink: "#1B2A35",
-  inkSoft: "#52626E",
-  lake: "#2E6770",
-  line: "#C9D4D9",
-  white: "#FFFFFF",
-  alert: "#A8433B",
-  alertTint: "#F6E4E1",
-};
+import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface Props {
   application: PsychologistApplication;
@@ -28,13 +20,13 @@ export default function ApplicationCard({
 }: Props) {
   return (
     <View style={styles.card}>
-      <Text size="lg" weight="bold" color={colors.ink}>
+      <Text size="lg" weight="bold" color={color.ink}>
         {application.first_name} {application.last_name}
       </Text>
-      <Text size="md" color={colors.inkSoft}>
+      <Text size="md" color={color.muted}>
         {application.email}
       </Text>
-      <Text size="md" color={colors.inkSoft}>
+      <Text size="md" color={color.muted}>
         Inschrijvingsnummer: {application.registration_number}
       </Text>
 
@@ -44,16 +36,16 @@ export default function ApplicationCard({
           onPress={() => onDecision("approve")}
           isLoading={busyDecision === "approve"}
           disabled={disabled}
-          backgroundColor={colors.lake}
-          textColor={colors.white}
+          backgroundColor={color.primary}
+          textColor={color.primarySoft}
         />
         <StyledButton
           label="Weigeren"
           onPress={() => onDecision("deny")}
           isLoading={busyDecision === "deny"}
           disabled={disabled}
-          backgroundColor={colors.alertTint}
-          textColor={colors.alert}
+          backgroundColor={color.alertSoft}
+          textColor={color.alert}
         />
       </View>
     </View>
@@ -62,12 +54,12 @@ export default function ApplicationCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.white,
-    borderColor: colors.line,
+    backgroundColor: color.surface,
+    borderColor: color.line,
     borderWidth: 1,
     borderRadius: 16,
-    padding: 18,
+    padding: spacing.md,
     gap: 8,
   },
-  actions: { gap: 10, marginTop: 8 },
+  actions: { gap: 10, marginTop: spacing.xs },
 });

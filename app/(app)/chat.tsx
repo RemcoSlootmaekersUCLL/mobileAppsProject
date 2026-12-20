@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { KeyboardAvoidingView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { useChatStore } from "@/state/useChatStore";
@@ -16,6 +16,7 @@ import { ChatHeader } from "@/components/chat/ChatHeader";
 import { ChatMessageList } from "@/components/chat/ChatMessageList";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import CrisisModal from "@/components/CrisisModal";
+import { color } from "@/theme/colors";
 
 export default function ChatScreen() {
   const params = useLocalSearchParams<{
@@ -26,7 +27,8 @@ export default function ChatScreen() {
     : params.conversationId;
 
   const role = useAuthStore((state) => state.user?.role);
-  const isPsychologist = role === "psychologist";
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isPsychologist = useRef(role === "psychologist").current;
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
@@ -38,6 +40,9 @@ export default function ChatScreen() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [crisisOpen, setCrisisOpen] = useState(false);
+  const [snapshotConversationId, setSnapshotConversationId] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     if (isPsychologist) return;
@@ -77,7 +82,11 @@ export default function ChatScreen() {
       return;
     }
 
+    if (isPsychologist && !isAuthenticated) return;
     if (!isPsychologist && !guestToken) return;
+
+    setLoading(true);
+    setError(null);
 
     let active = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -90,11 +99,10 @@ export default function ChatScreen() {
 
         if (active) {
           setChatSnapshot(result);
-          if (!isPsychologist) {
-            setConnectedConversationId(
-              result.isConnected ? conversationId! : null,
-            );
-          }
+          setSnapshotConversationId(conversationId!);
+          setConnectedConversationId(
+            result.isConnected ? conversationId! : null,
+          );
           setError(null);
         }
       } catch (requestError) {
@@ -118,7 +126,13 @@ export default function ChatScreen() {
       active = false;
       if (timer) clearTimeout(timer);
     };
-  }, [conversationId, guestToken, isPsychologist, setConnectedConversationId]);
+  }, [
+    conversationId,
+    guestToken,
+    isPsychologist,
+    isAuthenticated,
+    setConnectedConversationId,
+  ]);
 
   async function handleSend() {
     const body = draft.trim();
@@ -126,7 +140,7 @@ export default function ChatScreen() {
     if (
       !body ||
       !conversationId ||
-      !chatSnapshot ||
+      !currentSnapshot ||
       (!isPsychologist && !guestToken) ||
       sending
     ) {
@@ -148,6 +162,7 @@ export default function ChatScreen() {
         : await getMessages(conversationId, guestToken!);
 
       setChatSnapshot(snapshot);
+      setSnapshotConversationId(conversationId);
 
       if (!isPsychologist) {
         setConnectedConversationId(
@@ -164,31 +179,31 @@ export default function ChatScreen() {
     }
   }
 
-  const canSend =
-    Boolean(chatSnapshot) && (isPsychologist || Boolean(guestToken));
+  const currentSnapshot =
+    snapshotConversationId === conversationId ? chatSnapshot : null;
 
-  const visibleMessages = chatSnapshot?.messages ?? [];
+  const canSend =
+    Boolean(currentSnapshot) && (isPsychologist || Boolean(guestToken));
+
+  const visibleMessages = currentSnapshot?.messages ?? [];
 
   return (
     <SafeAreaView style={styles.safe}>
-      <KeyboardAvoidingView
-        style={styles.container}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
+      <KeyboardAvoidingView style={styles.container}>
         <ChatHeader
           isPsychologist={isPsychologist}
           onBack={() => router.back()}
           onOpenCrisis={() => setCrisisOpen(true)}
-          participantName={chatSnapshot?.participantName ?? null}
+          participantName={currentSnapshot?.participantName ?? null}
         />
 
         <ChatMessageList
           loading={loading}
-          hasSnapshot={Boolean(chatSnapshot)}
+          hasSnapshot={Boolean(currentSnapshot)}
           messages={visibleMessages}
           isPsychologist={isPsychologist}
           error={error}
-          participantName={chatSnapshot?.participantName ?? null}
+          participantName={currentSnapshot?.participantName ?? null}
         />
 
         <ChatComposer
@@ -205,6 +220,6 @@ export default function ChatScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#EDF1F3" },
+  safe: { flex: 1, backgroundColor: color.canvas },
   container: { flex: 1 },
 });

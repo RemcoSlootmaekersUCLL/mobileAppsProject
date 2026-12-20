@@ -4,6 +4,8 @@ import { StyledButton } from "@/components/StyledButton";
 import InputField from "@/components/InputField";
 import type { PsychologistRegistration } from "@/types/PsychologistRegistration";
 import { useState } from "react";
+import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface Props {
   form: PsychologistRegistration;
@@ -75,7 +77,7 @@ export default function PsychologistRegistrationForm({
   return (
     <>
       <View style={styles.formCard}>
-        <Text size="lg" weight="bold" color="#1B2A35">
+        <Text size="lg" weight="bold" color={color.ink}>
           Gegevens
         </Text>
 
@@ -131,7 +133,7 @@ export default function PsychologistRegistrationForm({
 
       {error ? (
         <View accessibilityRole="alert" style={styles.error}>
-          <Text size="sm" color="#A8433B">
+          <Text size="sm" color={color.alert}>
             {error}
           </Text>
         </View>
@@ -141,8 +143,8 @@ export default function PsychologistRegistrationForm({
         label="Aanvraag indienen"
         onPress={handleSubmit}
         isLoading={submitting}
-        backgroundColor="#2E6770"
-        textColor="#FFFFFF"
+        backgroundColor={color.primary}
+        textColor={color.surface}
         testID="registration-submit"
       />
     </>
@@ -151,16 +153,16 @@ export default function PsychologistRegistrationForm({
 
 const styles = StyleSheet.create({
   formCard: {
-    backgroundColor: "#FFFFFF",
-    borderColor: "#C9D4D9",
+    backgroundColor: color.surface,
+    borderColor: color.line,
     borderWidth: 1,
     borderRadius: 16,
-    padding: 18,
+    padding: spacing.md,
     gap: 12,
   },
   error: {
     borderRadius: 10,
-    backgroundColor: "#F6E4E1",
-    padding: 12,
+    backgroundColor: color.alertSoft,
+    padding: spacing.md,
   },
 });

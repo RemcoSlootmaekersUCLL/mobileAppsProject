@@ -1,8 +1,9 @@
-import { Tabs } from "expo-router";
+import { router, Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "@/state/useAuthStore";
 import { Alert } from "react-native";
 import { useChatStore } from "@/state/useChatStore";
+import { color } from "@/theme/colors";
 
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -11,15 +12,21 @@ export default function AppLayout() {
   const connectedConversationId = useChatStore(
     (state) => state.connectedConversationId,
   );
+  const setConnectedConversationId = useChatStore(
+    (state) => state.setConnectedConversationId,
+  );
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: "#2E6770",
-        tabBarInactiveTintColor: "#52626E",
-        tabBarStyle: { backgroundColor: "#EDF1F3", borderTopColor: "#C9D4D9" },
+        tabBarActiveTintColor: color.primary,
+        tabBarInactiveTintColor: color.muted,
+        tabBarStyle: {
+          backgroundColor: color.canvas,
+          borderTopColor: color.line,
+        },
       }}
     >
       <Tabs.Screen
@@ -97,9 +104,18 @@ export default function AppLayout() {
             if (!isAuthenticated) return;
 
             event.preventDefault();
-            void logout().catch(() => {
-              Alert.alert("Uitloggen mislukt.", "Probeer opnieuw.");
-            });
+
+            const previousConversationId = connectedConversationId;
+            setConnectedConversationId(null);
+
+            void logout()
+              .then(() => {
+                router.replace("/");
+              })
+              .catch(() => {
+                setConnectedConversationId(previousConversationId);
+                Alert.alert("Uitloggen mislukt.", "Probeer opnieuw.");
+              });
           },
         }}
       />

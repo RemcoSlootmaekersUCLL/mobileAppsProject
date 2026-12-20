@@ -1,4 +1,6 @@
 import { useAuthStore } from "@/state/useAuthStore";
+import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 import { Text, StyleSheet, View } from "react-native";
 
 const APP_NAME = "AnoTalks";
@@ -29,31 +31,30 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 30,
-    marginTop: 12,
+    marginVertical: spacing.md,
   },
   appName: {
-    fontFamily: "serif",
     fontSize: 20,
-    color: "#1B2A35",
+    color: color.ink,
     letterSpacing: 0.3,
   },
   anonDot: {
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: "#2E6770",
-    marginRight: 7,
+    backgroundColor: color.primary,
+    marginRight: spacing.sm,
   },
-  anonText: { fontSize: 13, color: "#52626E" },
+  anonText: { fontSize: 13, color: color.muted },
   anonBadge: {
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#C9D4D9",
+    borderColor: color.line,
+    backgroundColor: color.surface,
     borderRadius: 999,
-    paddingVertical: 5,
-    paddingHorizontal: 11,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.sm,
   },
 });
 

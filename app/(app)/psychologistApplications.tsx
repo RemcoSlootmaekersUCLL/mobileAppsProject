@@ -7,10 +7,8 @@ import { listPendingApplications, reviewApplication } from "@/services";
 import type { ApplicationDecision, PsychologistApplication } from "@/types";
 import { useAuthStore } from "@/state/useAuthStore";
 import { Redirect } from "expo-router";
-
-const colors = {
-  mist: "#EDF1F3",
-};
+import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 export default function AdminApplicationPage() {
   const role = useAuthStore((state) => state.user?.role);
@@ -110,6 +108,10 @@ function AdminApplicationsContent() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.mist },
-  content: { padding: 22, paddingTop: 16, paddingBottom: 28, gap: 16 },
+  safe: { flex: 1, backgroundColor: color.canvas },
+  content: {
+    flex: 1,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+  },
 });
