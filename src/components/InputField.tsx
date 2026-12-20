@@ -6,6 +6,7 @@ import {
   type KeyboardTypeOptions,
 } from "react-native";
 import { Text } from "@/components/primitives/Text";
+import { color } from "@/theme/colors";
 
 interface InputFieldProps {
   label?: string;
@@ -41,7 +42,7 @@ export default function InputField({
   return (
     <>
       {label && (
-        <Text size="sm" weight="medium" color="#1B2A35">
+        <Text size="sm" weight="medium" color={color.ink}>
           {label}
         </Text>
       )}
@@ -51,7 +52,7 @@ export default function InputField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#71808A"
+        placeholderTextColor={color.muted}
         keyboardType={keyboardType}
         autoCapitalize={autoCapitalize}
         autoCorrect={false}
@@ -70,10 +71,10 @@ const styles = StyleSheet.create({
   input: {
     minHeight: 48,
     borderWidth: 1,
-    borderColor: "#C9D4D9",
+    borderColor: color.line,
     borderRadius: 10,
-    backgroundColor: "#FFFFFF",
-    color: "#1B2A35",
+    backgroundColor: color.surface,
+    color: color.ink,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 16,

@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
+import { color } from "@/theme/colors";
 
 const CRISIS_LINES = [
   {
@@ -162,7 +163,7 @@ const CrisisModal = ({ visible, onClose }: Props) => {
 const styles = StyleSheet.create({
   pressed: { opacity: 0.75 },
   sheet: {
-    backgroundColor: "#EDF1F3",
+    backgroundColor: color.canvas,
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     paddingHorizontal: 22,
@@ -173,7 +174,7 @@ const styles = StyleSheet.create({
   lineRow: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: color.surface,
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 16,
@@ -187,7 +188,7 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(27, 42, 53, 0.45)",
+    backgroundColor: color.backdrop,
   },
 });
 

@@ -6,6 +6,7 @@ import {
   View,
 } from "react-native";
 import type { ChatMessage } from "@/types";
+import { color } from "@/theme/colors";
 
 interface ChatMessageListProps {
   loading: boolean;
@@ -25,7 +26,7 @@ export function ChatMessageList({
   participantName,
 }: ChatMessageListProps) {
   if (loading) {
-    return <ActivityIndicator style={styles.loader} color="#2E6770" />;
+    return <ActivityIndicator style={styles.loader} color={color.muted} />;
   }
 
   if (!hasSnapshot) {
@@ -87,24 +88,24 @@ const styles = StyleSheet.create({
   bubble: { maxWidth: "82%", padding: 12, borderRadius: 16 },
   ownBubble: {
     alignSelf: "flex-end",
-    backgroundColor: "#D3E4E2",
+    backgroundColor: color.primarySoft,
   },
   otherBubble: {
     alignSelf: "flex-start",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: color.surface,
   },
-  messageText: { color: "#1B2A35", fontSize: 16 },
-  empty: { color: "#52626E", textAlign: "center", marginTop: 24 },
+  messageText: { color: color.ink, fontSize: 16 },
+  empty: { color: color.muted, textAlign: "center", marginTop: 24 },
   error: {
-    color: "#A8433B",
-    backgroundColor: "#F6E4E1",
+    color: color.alert,
+    backgroundColor: color.alertSoft,
     padding: 10,
     marginHorizontal: 12,
     marginBottom: 10,
     borderRadius: 8,
   },
   sender: {
-    color: "#52626E",
+    color: color.muted,
     fontSize: 12,
   },
 });

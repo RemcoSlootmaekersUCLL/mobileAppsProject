@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet } from "react-native";
+import { KeyboardAvoidingView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { useChatStore } from "@/state/useChatStore";
@@ -16,6 +16,7 @@ import { ChatHeader } from "@/components/chat/ChatHeader";
 import { ChatMessageList } from "@/components/chat/ChatMessageList";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import CrisisModal from "@/components/CrisisModal";
+import { color } from "@/theme/colors";
 
 export default function ChatScreen() {
   const params = useLocalSearchParams<{
@@ -171,10 +172,7 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <KeyboardAvoidingView
-        style={styles.container}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
+      <KeyboardAvoidingView style={styles.container}>
         <ChatHeader
           isPsychologist={isPsychologist}
           onBack={() => router.back()}
@@ -205,6 +203,6 @@ export default function ChatScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#EDF1F3" },
+  safe: { flex: 1, backgroundColor: color.canvas },
   container: { flex: 1 },
 });

@@ -1,21 +1,10 @@
 import Expectations from "@/components/aboutPage/Expectations";
 import FivePillars from "@/components/aboutPage/FivePillars";
 import Header from "@/components/Header";
+import { color } from "@/theme/colors";
 import { Link } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-const color = {
-  mist: "#EDF1F3", // screen background
-  ink: "#1B2A35", // text
-  inkSoft: "#52626E", // secondary text
-  lake: "#2E6770", // primary action
-  lakeTint: "#D3E4E2", // selected chips, nickname panel
-  line: "#C9D4D9", // hairlines
-  white: "#FFFFFF",
-  alert: "#A8433B", // crisis, used only for crisis
-  alertTint: "#F6E4E1",
-};
 
 const AboutPage = () => {
   return (
@@ -48,7 +37,7 @@ const AboutPage = () => {
 };
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.mist },
+  safe: { flex: 1, backgroundColor: color.canvas },
   content: { paddingHorizontal: 22, paddingTop: 12, paddingBottom: 20 },
   section: { marginTop: 32 },
   sectionBreak: {
@@ -56,7 +45,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.line,
   },
   link: {
-    color: color.inkSoft,
+    color: color.muted,
     textDecorationLine: "underline",
     marginTop: 12,
   },

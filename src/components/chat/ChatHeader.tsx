@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { StyledButton } from "../StyledButton";
+import { color } from "@/theme/colors";
 
 interface ChatHeaderProps {
   isPsychologist: boolean;
@@ -25,8 +26,8 @@ export function ChatHeader({
           <StyledButton
             label="Crisishulp"
             onPress={onOpenCrisis}
-            backgroundColor="#F6E4E1"
-            textColor="#A8433B"
+            backgroundColor={color.crisisSoft}
+            textColor={color.crisis}
             accessibilityLabel="Open crisishulp"
           />
         )}
@@ -49,7 +50,7 @@ const styles = StyleSheet.create({
   header: {
     padding: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "#C9D4D9",
+    borderBottomColor: color.line,
   },
   topRow: {
     flexDirection: "row",
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginBottom: 8,
   },
-  back: { color: "#2E6770", marginBottom: 8 },
-  title: { color: "#1B2A35", fontSize: 22, fontWeight: "600" },
-  subtitle: { color: "#52626E", marginTop: 4 },
+  back: { color: color.ink, marginBottom: 8 },
+  title: { color: color.ink, fontSize: 22, fontWeight: "600" },
+  subtitle: { color: color.muted, marginTop: 4 },
 });

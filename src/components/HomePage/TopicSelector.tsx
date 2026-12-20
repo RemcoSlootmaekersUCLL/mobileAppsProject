@@ -1,4 +1,5 @@
 import { Text } from "@/components/primitives";
+import { color } from "@/theme/colors";
 import { View, Pressable, StyleSheet } from "react-native";
 
 type Props = {
@@ -26,7 +27,7 @@ const TopicSelector = ({ topics, selected, onChange }: Props) => {
               <Text
                 size="md"
                 weight={isSelected ? "bold" : "normal"}
-                color={isSelected ? "white" : "black"}
+                color={isSelected ? color.surface : color.ink}
               >
                 {topic}
               </Text>
@@ -42,7 +43,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: "serif",
     fontSize: 22,
-    color: "#1B2A35",
+    color: color.ink,
   },
   chips: {
     flexDirection: "row",
@@ -52,17 +53,15 @@ const styles = StyleSheet.create({
   },
   chip: {
     borderWidth: 1,
-    borderColor: "#C9D4D9",
-    backgroundColor: "#FFFFFF",
+    borderColor: color.line,
+    backgroundColor: color.surface,
     borderRadius: 999,
     paddingVertical: 10,
     paddingHorizontal: 16,
     marginRight: 8,
     marginBottom: 8,
   },
-  chipSelected: { backgroundColor: "#2E6770", borderColor: "#2E6770" },
-  chipText: { fontSize: 15, color: "#1B2A35" },
-  chipTextSelected: { color: "#FFFFFF", fontWeight: "600" },
+  chipSelected: { backgroundColor: color.primary, borderColor: color.muted },
 });
 
 export default TopicSelector;

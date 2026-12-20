@@ -1,10 +1,5 @@
-import { Platform, StyleSheet, Text, View } from "react-native";
-
-const serif = Platform.select({
-  ios: "Georgia",
-  android: "serif",
-  default: "serif",
-});
+import { color } from "@/theme/colors";
+import { StyleSheet, Text, View } from "react-native";
 
 const PILLARS = [
   {
@@ -61,11 +56,11 @@ const FivePillars = () => {
 };
 
 const styles = StyleSheet.create({
-  title: { fontFamily: serif, fontSize: 22, color: "#1B2A35" },
+  title: { fontSize: 22, color: color.ink },
   intro: {
     fontSize: 15,
     lineHeight: 22,
-    color: "#52626E",
+    color: color.muted,
     marginTop: 6,
   },
   list: { marginTop: 8 },
@@ -77,17 +72,22 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: "#2E6770",
+    borderColor: color.muted,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 16,
   },
-  numberText: { fontSize: 14, fontWeight: "600", color: "#2E6770" },
-  line: { flex: 1, width: 1.5, backgroundColor: "#C9D4D9", marginTop: 4 },
+  numberText: { fontSize: 14, fontWeight: "600", color: color.muted },
+  line: { flex: 1, width: 1.5, backgroundColor: color.line, marginTop: 4 },
 
   body: { flex: 1, paddingTop: 16, paddingBottom: 8, paddingLeft: 10 },
-  pillarTitle: { fontSize: 16, fontWeight: "600", color: "#1B2A35" },
-  pillarText: { fontSize: 15, lineHeight: 21, color: "#52626E", marginTop: 3 },
+  pillarTitle: { fontSize: 16, fontWeight: "600", color: color.ink },
+  pillarText: {
+    fontSize: 15,
+    lineHeight: 21,
+    color: color.muted,
+    marginTop: 3,
+  },
 });
 
 export default FivePillars;

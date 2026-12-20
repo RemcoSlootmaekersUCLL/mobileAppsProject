@@ -1,5 +1,6 @@
-import { TextInput, View, StyleSheet } from 'react-native';
-import { Text } from './Text';
+import { TextInput, View, StyleSheet } from "react-native";
+import { Text } from "./Text";
+import { color } from "@/theme/colors";
 
 interface InputFieldProps {
   label: string;
@@ -22,7 +23,9 @@ export function InputField({
 }: InputFieldProps) {
   return (
     <View style={styles.container}>
-      <Text size="sm" weight="medium">{label}</Text>
+      <Text size="sm" weight="medium">
+        {label}
+      </Text>
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -32,7 +35,11 @@ export function InputField({
         testID={testID}
         autoCapitalize="none"
       />
-      {error !== undefined && <Text size="sm" color="red">{error}</Text>}
+      {error !== undefined && (
+        <Text size="sm" color={color.alert}>
+          {error}
+        </Text>
+      )}
     </View>
   );
 }

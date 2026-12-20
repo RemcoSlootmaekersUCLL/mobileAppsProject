@@ -10,18 +10,7 @@ import { StyledButton } from "../StyledButton";
 import ExtraHomeInfo from "./ExtraHomeInfo";
 import CrisisModal from "../CrisisModal";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-const color = {
-  mist: "#EDF1F3", // screen background
-  ink: "#1B2A35", // text
-  inkSoft: "#52626E", // secondary text
-  lake: "#2E6770", // primary action
-  lakeTint: "#D3E4E2", // selected chips, nickname panel
-  line: "#C9D4D9", // hairlines
-  white: "#FFFFFF",
-  alert: "#A8433B", // crisis, used only for crisis
-  alertTint: "#F6E4E1",
-};
+import { color } from "@/theme/colors";
 
 const ADJECTIVES = [
   "Stille",
@@ -146,8 +135,8 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
           label={online === false ? "Je bent offline" : "Start een gesprek"}
           disabled={online != true}
           onPress={startConversation}
-          backgroundColor={color.lake}
-          textColor={color.white}
+          backgroundColor={color.primary}
+          textColor={color.surface}
         />
         <Text style={styles.availability}>{availability}</Text>
 
@@ -157,8 +146,8 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
       <View style={styles.crisisBar}>
         <StyledButton
           label="Ik heb dringend hulp nodig"
-          backgroundColor="#F6E4E1"
-          textColor="#A8433B"
+          backgroundColor={color.crisisSoft}
+          textColor={color.crisis}
           onPress={() => setCrisisOpen(true)}
         />
       </View>
@@ -168,21 +157,21 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.mist },
+  safe: { flex: 1, backgroundColor: color.canvas },
   content: { paddingHorizontal: 22, paddingTop: 12, paddingBottom: 20 },
   pressed: { opacity: 0.75 },
 
   cta: {
-    backgroundColor: color.lake,
+    backgroundColor: color.canvas,
     borderRadius: 14,
     paddingVertical: 17,
     alignItems: "center",
     marginTop: 18,
   },
-  ctaText: { color: color.white, fontSize: 17, fontWeight: "600" },
+  ctaText: { color: color.surface, fontSize: 17, fontWeight: "600" },
   availability: {
     fontSize: 14,
-    color: color.inkSoft,
+    color: color.ink,
     textAlign: "center",
     marginTop: 12,
   },
@@ -190,12 +179,12 @@ const styles = StyleSheet.create({
   crisisBar: {
     paddingHorizontal: 22,
     paddingVertical: 12,
-    backgroundColor: "#EDF1F3",
+    backgroundColor: color.canvas,
     borderTopWidth: 1,
-    borderTopColor: "#C9D4D9",
+    borderTopColor: color.line,
   },
   error: {
-    backgroundColor: color.alertTint,
+    backgroundColor: color.alert,
     borderRadius: 10,
     padding: 12,
   },

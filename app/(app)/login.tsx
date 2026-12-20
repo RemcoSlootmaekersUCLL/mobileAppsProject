@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import { LoginRequest } from "@/types";
 import { router } from "expo-router";
 import LoginForm from "@/components/login/LoginForm";
+import { color } from "@/theme/colors";
 
 const initialForm: LoginRequest = {
   email: "",
@@ -55,7 +56,7 @@ export default function LoginPage() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: "#EDF1F3",
+    backgroundColor: color.canvas,
   },
   flex: {
     flex: 1,
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
   },
   error: {
     borderRadius: 10,
-    backgroundColor: "#F6E4E1",
+    backgroundColor: color.alertSoft,
     padding: 12,
   },
 });

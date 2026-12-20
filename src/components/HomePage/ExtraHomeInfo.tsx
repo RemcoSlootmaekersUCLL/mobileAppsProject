@@ -1,3 +1,4 @@
+import { color } from "@/theme/colors";
 import { Text, View, StyleSheet } from "react-native";
 
 const RETENTION_DAYS = 7; // retention policy
@@ -70,7 +71,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: "serif",
     fontSize: 22,
-    color: "#2E6770",
+    color: color.ink,
     marginTop: 30,
   },
   sectionGap: { marginTop: 40 },
@@ -81,34 +82,39 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: "#2E6770",
+    borderColor: color.muted,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 16,
   },
-  stepNumberText: { fontSize: 14, fontWeight: "600", color: "#2E6770" },
-  stepLine: { flex: 1, width: 1.5, backgroundColor: "#C9D4D9", marginTop: 4 },
+  stepNumberText: { fontSize: 14, fontWeight: "600", color: color.ink },
+  stepLine: {
+    flex: 1,
+    width: 1.5,
+    backgroundColor: color.line,
+    marginTop: 4,
+  },
   stepBody: { flex: 1, paddingTop: 16, paddingBottom: 8, paddingLeft: 10 },
-  stepTitle: { fontSize: 16, fontWeight: "600", color: "#1B2A35" },
+  stepTitle: { fontSize: 16, fontWeight: "600", color: color.ink },
   stepText: {
     fontSize: 15,
     lineHeight: 21,
-    color: "#52626E",
+    color: color.muted,
     marginTop: 3,
   },
 
   privacyList: { marginTop: 12 },
   privacyItem: {
     fontSize: 15,
-    color: "#1B2A35",
+    color: color.ink,
     paddingVertical: 11,
     borderBottomWidth: 1,
-    borderBottomColor: "#C9D4D9",
+    borderBottomColor: color.line,
   },
   footnote: {
     fontSize: 14,
     lineHeight: 20,
-    color: "#52626E",
+    color: color.muted,
     marginTop: 18,
   },
 });

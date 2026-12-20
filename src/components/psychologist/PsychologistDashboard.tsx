@@ -12,17 +12,7 @@ import { router, useFocusEffect } from "expo-router";
 import Header from "@/components/Header";
 import { claimPsychologistChat, listPsychologistChats } from "@/services";
 import type { PsychologistChat } from "@/types/PsychologistChat";
-
-const colors = {
-  mist: "#EDF1F3",
-  ink: "#1B2A35",
-  inkSoft: "#52626E",
-  lake: "#2E6770",
-  line: "#C9D4D9",
-  white: "#FFFFFF",
-  alert: "#A8433B",
-  alertTint: "#F6E4E1",
-};
+import { color } from "@/theme/colors";
 
 export default function PsychologistDashboard() {
   const [available, setAvailable] = useState<PsychologistChat[]>([]);
@@ -145,7 +135,7 @@ export default function PsychologistDashboard() {
           <ActivityIndicator
             style={styles.loader}
             size="large"
-            color={colors.lake}
+            color={color.primary}
           />
         ) : (
           <>
@@ -174,47 +164,47 @@ export default function PsychologistDashboard() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.mist },
+  safe: { flex: 1, backgroundColor: color.canvas },
   content: { padding: 22, paddingTop: 16, paddingBottom: 28, gap: 12 },
   headingRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
-  title: { color: colors.ink, fontSize: 24, fontWeight: "700" },
-  refresh: { color: colors.lake, fontWeight: "600" },
+  title: { color: color.ink, fontSize: 24, fontWeight: "700" },
+  refresh: { color: color.surface, fontWeight: "600" },
   loader: { marginTop: 24 },
   sectionTitle: {
-    color: colors.ink,
+    color: color.ink,
     fontSize: 18,
     fontWeight: "600",
     marginTop: 12,
   },
   card: {
-    backgroundColor: colors.white,
-    borderColor: colors.line,
+    backgroundColor: color.surface,
+    borderColor: color.line,
     borderRadius: 12,
     borderWidth: 1,
     gap: 10,
     padding: 16,
   },
-  topic: { color: colors.ink, fontSize: 17, fontWeight: "600" },
-  nickname: { color: colors.inkSoft, fontSize: 15 },
+  topic: { color: color.ink, fontSize: 17, fontWeight: "600" },
+  nickname: { color: color.muted, fontSize: 15 },
   button: {
     alignItems: "center",
-    backgroundColor: colors.lake,
+    backgroundColor: color.primary,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 11,
   },
   disabledButton: { opacity: 0.6 },
-  buttonText: { color: colors.white, fontWeight: "600" },
-  empty: { color: colors.inkSoft, paddingVertical: 8 },
+  buttonText: { color: color.surface, fontWeight: "600" },
+  empty: { color: color.muted, paddingVertical: 8 },
   error: {
-    backgroundColor: colors.alertTint,
+    backgroundColor: color.alertSoft,
     borderRadius: 10,
-    color: colors.alert,
+    color: color.alert,
     padding: 12,
   },
-  openChat: { color: colors.lake, fontWeight: "600", marginTop: 4 },
+  openChat: { color: color.primary, fontWeight: "600", marginTop: 4 },
 });

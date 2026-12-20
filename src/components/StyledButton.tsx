@@ -2,6 +2,7 @@ import { Pressable, StyleSheet } from "react-native";
 import { Spinner } from "./primitives/Spinner";
 import { Text } from "./primitives/Text";
 import { ReactNode } from "react";
+import { color } from "@/theme/colors";
 
 interface StyledButtonProps {
   label: ReactNode;
@@ -68,5 +69,5 @@ const styles = StyleSheet.create({
   primary: {},
   secondary: {},
   pressed: { opacity: 0.85 },
-  disabled: { backgroundColor: "#C9D4D9" },
+  disabled: { backgroundColor: color.disabled },
 });

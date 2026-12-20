@@ -5,6 +5,7 @@ import { StyledButton } from "../StyledButton";
 import { LoginRequest } from "@/types";
 import { useState } from "react";
 import { router } from "expo-router";
+import { color } from "@/theme/colors";
 
 interface LoginFormProps {
   form: LoginRequest;
@@ -77,7 +78,7 @@ export default function LoginForm({
           />
           {error ? (
             <View accessibilityRole="alert" style={styles.error}>
-              <Text size="sm" color="#A8433B">
+              <Text size="sm" color={color.alert}>
                 {error}
               </Text>
             </View>
@@ -87,8 +88,8 @@ export default function LoginForm({
             onPress={handleSubmit}
             isLoading={submitting}
             testID="login-button"
-            backgroundColor="#2E6770"
-            textColor="#FFFFFF"
+            backgroundColor={color.primary}
+            textColor={color.surface}
           />
           <StyledButton
             label="Nog geen account?"
@@ -104,7 +105,7 @@ export default function LoginForm({
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: "#EDF1F3",
+    backgroundColor: color.canvas,
   },
   flex: {
     flex: 1,
@@ -126,11 +127,11 @@ const styles = StyleSheet.create({
     borderRadius: 32,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#D3E4E2",
+    backgroundColor: color.line,
     elevation: 2,
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: color.surface,
     borderRadius: 16,
     padding: 18,
     elevation: 3,
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
   },
   error: {
     borderRadius: 10,
-    backgroundColor: "#F6E4E1",
+    backgroundColor: color.alertSoft,
     padding: 12,
   },
 });

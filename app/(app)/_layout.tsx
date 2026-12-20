@@ -3,6 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "@/state/useAuthStore";
 import { Alert } from "react-native";
 import { useChatStore } from "@/state/useChatStore";
+import { color } from "@/theme/colors";
 
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -17,9 +18,12 @@ export default function AppLayout() {
       screenOptions={{
         headerShown: false,
         tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: "#2E6770",
-        tabBarInactiveTintColor: "#52626E",
-        tabBarStyle: { backgroundColor: "#EDF1F3", borderTopColor: "#C9D4D9" },
+        tabBarActiveTintColor: color.primary,
+        tabBarInactiveTintColor: color.muted,
+        tabBarStyle: {
+          backgroundColor: color.canvas,
+          borderTopColor: color.line,
+        },
       }}
     >
       <Tabs.Screen

@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import InputField from "@/components/InputField";
 import { StyledButton } from "@/components/StyledButton";
+import { color } from "@/theme/colors";
 
 interface ChatComposerProps {
   draft: string;
@@ -31,9 +32,9 @@ export function ChatComposer({
         inputStyle={styles.input}
       />
       <StyledButton
-        label={<Ionicons name="send" size={18} color="#FFFFFF" />}
+        label={<Ionicons name="send" size={15} color={color.surface} />}
         onPress={onSend}
-        backgroundColor="#2E6770"
+        backgroundColor={color.primary}
         isLoading={sending}
         disabled={!draft.trim() || !canSend}
         accessibilityLabel="Verstuur bericht"
@@ -49,7 +50,7 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: "#C9D4D9",
+    borderTopColor: color.line,
   },
   input: {
     flex: 1,

@@ -8,6 +8,7 @@ import { registerPsychologist } from "@/services";
 import type { PsychologistRegistration } from "@/types/PsychologistRegistration";
 import Header from "@/components/Header";
 import PsychologistRegistrationForm from "@/components/register/PsychologistRegisterForm";
+import { color } from "@/theme/colors";
 
 const initialForm: PsychologistRegistration = {
   firstName: "",
@@ -69,7 +70,7 @@ export default function RegisterPage() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: "#EDF1F3",
+    backgroundColor: color.canvas,
   },
   content: {
     paddingHorizontal: 22,

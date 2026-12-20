@@ -1,3 +1,4 @@
+import { color } from "@/theme/colors";
 import { Text, Pressable, StyleSheet, View } from "react-native";
 
 type Props = {
@@ -40,37 +41,36 @@ const HomeIntro = ({ nickname, onNewNickname }: Props) => {
 const styles = StyleSheet.create({
   pressed: { opacity: 0.75 },
   headline: {
-    fontFamily: "serif",
     fontSize: 34,
     lineHeight: 40,
-    color: "#1B2A35",
+    color: color.ink,
   },
   lede: {
     fontSize: 16,
     lineHeight: 23,
-    color: "#52626E",
+    color: color.muted,
     marginTop: 12,
     maxWidth: 340,
   },
 
   nickPanel: {
-    backgroundColor: "#D3E4E2",
+    backgroundColor: color.primarySoft,
     borderRadius: 22,
     paddingVertical: 20,
     paddingHorizontal: 20,
     marginTop: 26,
   },
-  nickLabel: { fontSize: 14, color: "#52626E" },
+  nickLabel: { fontSize: 14, color: color.muted },
   nickName: {
     fontFamily: "serif",
     fontSize: 30,
-    color: "#1B2A35",
+    color: color.ink,
     marginTop: 4,
   },
   nickButton: { alignSelf: "flex-start", marginTop: 12, paddingVertical: 6 },
   nickButtonText: {
     fontSize: 15,
-    color: "#2E6770",
+    color: color.muted,
     fontWeight: "600",
     textDecorationLine: "underline",
   },
