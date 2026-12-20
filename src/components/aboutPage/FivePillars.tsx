@@ -1,6 +1,8 @@
+import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react";
 import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 const PILLARS = [
   {
@@ -26,6 +28,16 @@ const PILLARS = [
 ];
 
 const FivePillars = () => {
+  const [openPillars, setOpenPillars] = useState<string[]>([]);
+
+  const togglePillar = (title: string) => {
+    setOpenPillars((curr) =>
+      curr.includes(title)
+        ? curr.filter((pillarTitle) => pillarTitle !== title)
+        : [...curr, title],
+    );
+  };
+
   return (
     <View>
       <Text style={styles.title}>2. Deontologische code: 5 pijlers</Text>
@@ -36,21 +48,37 @@ const FivePillars = () => {
       </Text>
 
       <View style={styles.list}>
-        {PILLARS.map((pillar, i) => (
-          <View key={pillar.title} style={styles.row}>
-            <View style={styles.rail}>
-              <View style={styles.number}>
-                <Text style={styles.numberText}>{i + 1}</Text>
-              </View>
-              {i < PILLARS.length - 1 && <View style={styles.line} />}
-            </View>
+        {PILLARS.map((pillar, i) => {
+          const isOpen = openPillars.includes(pillar.title);
 
-            <View style={styles.body}>
-              <Text style={styles.pillarTitle}>{pillar.title}</Text>
-              <Text style={styles.pillarText}>{pillar.body}</Text>
+          return (
+            <View key={pillar.title} style={styles.row}>
+              <View style={styles.rail}>
+                <View style={styles.number}>
+                  <Text style={styles.numberText}>{i + 1}</Text>
+                </View>
+              </View>
+
+              <Pressable
+                style={styles.body}
+                onPress={() => togglePillar(pillar.title)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: isOpen }}
+              >
+                <View style={styles.pillarHeader}>
+                  <Text style={styles.pillarTitle}>{pillar.title}</Text>
+                  <Ionicons
+                    name={isOpen ? "chevron-up" : "chevron-down"}
+                    size={20}
+                    color={color.muted}
+                  />
+                </View>
+
+                {isOpen && <Text style={styles.pillarText}>{pillar.body}</Text>}
+              </Pressable>
             </View>
-          </View>
-        ))}
+          );
+        })}
       </View>
     </View>
   );
@@ -98,6 +126,12 @@ const styles = StyleSheet.create({
     lineHeight: spacing.lg,
     color: color.muted,
     marginTop: spacing.xs,
+  },
+  pillarHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
   },
 });
 
