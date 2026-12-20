@@ -17,6 +17,7 @@ const Expectations = () => {
       <View style={styles.list}>
         {EXPECTATIONS.map((i) => (
           <View key={i} style={styles.item}>
+            <Text style={styles.bullet}>•</Text>
             <Text style={styles.itemTitle}>{i}</Text>
           </View>
         ))}
@@ -29,11 +30,22 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, color: color.ink },
   list: { marginTop: spacing.sm },
 
-  item: { paddingVertical: spacing.md },
+  item: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    paddingVertical: spacing.sm,
+  },
   divider: { borderTopWidth: 1, borderTopColor: color.line },
 
-  itemTitle: {
+  bullet: {
+    width: 22,
     fontSize: 18,
+    lineHeight: 24,
+    color: color.ink,
+  },
+  itemTitle: {
+    flex: 1,
+    fontSize: 17,
     lineHeight: spacing.lg,
     color: color.ink,
   },

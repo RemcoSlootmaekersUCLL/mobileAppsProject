@@ -70,7 +70,7 @@ const FivePillars = () => {
                   <Ionicons
                     name={isOpen ? "chevron-up" : "chevron-down"}
                     size={20}
-                    color="#52626E"
+                    color={color.muted}
                   />
                 </View>
 
