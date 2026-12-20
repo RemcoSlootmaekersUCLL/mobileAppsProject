@@ -40,6 +40,9 @@ export default function ChatScreen() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [crisisOpen, setCrisisOpen] = useState(false);
+  const [snapshotConversationId, setSnapshotConversationId] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     if (isPsychologist) return;
@@ -82,6 +85,9 @@ export default function ChatScreen() {
     if (isPsychologist && !isAuthenticated) return;
     if (!isPsychologist && !guestToken) return;
 
+    setLoading(true);
+    setError(null);
+
     let active = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -93,6 +99,7 @@ export default function ChatScreen() {
 
         if (active) {
           setChatSnapshot(result);
+          setSnapshotConversationId(conversationId!);
           setConnectedConversationId(
             result.isConnected ? conversationId! : null,
           );
@@ -133,7 +140,7 @@ export default function ChatScreen() {
     if (
       !body ||
       !conversationId ||
-      !chatSnapshot ||
+      !currentSnapshot ||
       (!isPsychologist && !guestToken) ||
       sending
     ) {
@@ -155,6 +162,7 @@ export default function ChatScreen() {
         : await getMessages(conversationId, guestToken!);
 
       setChatSnapshot(snapshot);
+      setSnapshotConversationId(conversationId);
 
       if (!isPsychologist) {
         setConnectedConversationId(
@@ -171,10 +179,13 @@ export default function ChatScreen() {
     }
   }
 
-  const canSend =
-    Boolean(chatSnapshot) && (isPsychologist || Boolean(guestToken));
+  const currentSnapshot =
+    snapshotConversationId === conversationId ? chatSnapshot : null;
 
-  const visibleMessages = chatSnapshot?.messages ?? [];
+  const canSend =
+    Boolean(currentSnapshot) && (isPsychologist || Boolean(guestToken));
+
+  const visibleMessages = currentSnapshot?.messages ?? [];
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -183,16 +194,16 @@ export default function ChatScreen() {
           isPsychologist={isPsychologist}
           onBack={() => router.back()}
           onOpenCrisis={() => setCrisisOpen(true)}
-          participantName={chatSnapshot?.participantName ?? null}
+          participantName={currentSnapshot?.participantName ?? null}
         />
 
         <ChatMessageList
           loading={loading}
-          hasSnapshot={Boolean(chatSnapshot)}
+          hasSnapshot={Boolean(currentSnapshot)}
           messages={visibleMessages}
           isPsychologist={isPsychologist}
           error={error}
-          participantName={chatSnapshot?.participantName ?? null}
+          participantName={currentSnapshot?.participantName ?? null}
         />
 
         <ChatComposer
