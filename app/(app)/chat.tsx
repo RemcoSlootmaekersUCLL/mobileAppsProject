@@ -82,8 +82,6 @@ export default function ChatScreen() {
     if (isPsychologist && !isAuthenticated) return;
     if (!isPsychologist && !guestToken) return;
 
-    setConnectedConversationId(conversationId);
-
     let active = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -95,6 +93,9 @@ export default function ChatScreen() {
 
         if (active) {
           setChatSnapshot(result);
+          setConnectedConversationId(
+            result.isConnected ? conversationId! : null,
+          );
           setError(null);
         }
       } catch (requestError) {
