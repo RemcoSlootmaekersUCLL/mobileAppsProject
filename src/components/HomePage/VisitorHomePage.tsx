@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     borderTopColor: color.line,
   },
   error: {
-    backgroundColor: color.alert,
+    backgroundColor: color.alertSoft,
     borderRadius: 10,
     padding: spacing.md,
   },
