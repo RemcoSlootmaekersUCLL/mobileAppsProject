@@ -8,6 +8,8 @@ import {
 import type { ChatMessage } from "@/types";
 import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useCallback, useRef } from "react";
+import { useFocusEffect } from "expo-router";
 
 interface ChatMessageListProps {
   loading: boolean;
@@ -26,6 +28,20 @@ export function ChatMessageList({
   error,
   participantName,
 }: ChatMessageListProps) {
+  const listRef = useRef<FlatList<ChatMessage>>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (loading || !hasSnapshot) return;
+
+      const timer = setTimeout(() => {
+        listRef.current?.scrollToEnd({ animated: false });
+      }, 100);
+
+      return () => clearTimeout(timer);
+    }, [loading, hasSnapshot, messages.length]),
+  );
+
   if (loading) {
     return <ActivityIndicator style={styles.loader} color={color.muted} />;
   }
@@ -41,11 +57,17 @@ export function ChatMessageList({
   return (
     <View style={styles.container}>
       <FlatList
+        ref={listRef}
         style={styles.list}
         contentContainerStyle={styles.messageList}
         data={messages}
         keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"
+        onContentSizeChange={() => {
+          setTimeout(() => {
+            listRef.current?.scrollToEnd({ animated: false });
+          }, 100);
+        }}
         renderItem={({ item }) => {
           const isSystem = item.sender_type === "system";
           const isOwnMessage = isPsychologist
@@ -85,7 +107,12 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   loader: { flex: 1 },
   list: { flex: 1 },
-  messageList: { padding: spacing.md, gap: 10, flexGrow: 1 },
+  messageList: {
+    padding: spacing.md,
+    gap: 10,
+    flexGrow: 1,
+    justifyContent: "flex-end",
+  },
   bubble: { maxWidth: "82%", padding: spacing.sm, borderRadius: 16 },
   ownBubble: {
     alignSelf: "flex-end",
