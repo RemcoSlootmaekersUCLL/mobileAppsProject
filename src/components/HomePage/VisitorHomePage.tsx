@@ -11,6 +11,7 @@ import ExtraHomeInfo from "./ExtraHomeInfo";
 import CrisisModal from "../CrisisModal";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 const ADJECTIVES = [
   "Stille",
@@ -119,7 +120,7 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
           nickname={nickname}
           onNewNickname={() => setNickname(makeNickname())}
         />
-        <View style={{ marginTop: 12 }}>
+        <View style={{ marginTop: spacing.md }}>
           <TopicSelector
             topics={TOPICS}
             selected={selectedTopic}
@@ -128,7 +129,9 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
         </View>
 
         {startError && (
-          <Text style={[styles.error, { marginBottom: 10 }]}>{startError}</Text>
+          <Text style={[styles.error, { marginBottom: spacing.sm }]}>
+            {startError}
+          </Text>
         )}
         {/* Main action */}
         <StyledButton
@@ -158,27 +161,31 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: color.canvas },
-  content: { paddingHorizontal: 22, paddingTop: 12, paddingBottom: 20 },
+  content: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
+  },
   pressed: { opacity: 0.75 },
 
   cta: {
     backgroundColor: color.canvas,
     borderRadius: 14,
-    paddingVertical: 17,
+    paddingVertical: spacing.md,
     alignItems: "center",
-    marginTop: 18,
+    marginTop: spacing.md,
   },
   ctaText: { color: color.surface, fontSize: 17, fontWeight: "600" },
   availability: {
     fontSize: 14,
     color: color.ink,
     textAlign: "center",
-    marginTop: 12,
+    marginTop: spacing.sm,
   },
 
   crisisBar: {
-    paddingHorizontal: 22,
-    paddingVertical: 12,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
     backgroundColor: color.canvas,
     borderTopWidth: 1,
     borderTopColor: color.line,
@@ -186,6 +193,6 @@ const styles = StyleSheet.create({
   error: {
     backgroundColor: color.alert,
     borderRadius: 10,
-    padding: 12,
+    padding: spacing.md,
   },
 });

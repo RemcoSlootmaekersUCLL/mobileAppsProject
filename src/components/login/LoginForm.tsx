@@ -6,6 +6,7 @@ import { LoginRequest } from "@/types";
 import { useState } from "react";
 import { router } from "expo-router";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface LoginFormProps {
   form: LoginRequest;
@@ -112,9 +113,9 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flexGrow: 1,
-    paddingHorizontal: 22,
-    paddingTop: 16,
-    paddingBottom: 28,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
     gap: 16,
   },
   brand: {
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: color.surface,
     borderRadius: 16,
-    padding: 18,
+    padding: spacing.md,
     elevation: 3,
   },
   form: {
@@ -145,6 +146,6 @@ const styles = StyleSheet.create({
   error: {
     borderRadius: 10,
     backgroundColor: color.alertSoft,
-    padding: 12,
+    padding: spacing.md,
   },
 });

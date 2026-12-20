@@ -7,6 +7,7 @@ import {
 } from "react-native";
 import type { ChatMessage } from "@/types";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface ChatMessageListProps {
   loading: boolean;
@@ -84,8 +85,8 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   loader: { flex: 1 },
   list: { flex: 1 },
-  messageList: { padding: 16, gap: 10, flexGrow: 1 },
-  bubble: { maxWidth: "82%", padding: 12, borderRadius: 16 },
+  messageList: { padding: spacing.md, gap: 10, flexGrow: 1 },
+  bubble: { maxWidth: "82%", padding: spacing.sm, borderRadius: 16 },
   ownBubble: {
     alignSelf: "flex-end",
     backgroundColor: color.primarySoft,
@@ -95,13 +96,13 @@ const styles = StyleSheet.create({
     backgroundColor: color.surface,
   },
   messageText: { color: color.ink, fontSize: 16 },
-  empty: { color: color.muted, textAlign: "center", marginTop: 24 },
+  empty: { color: color.muted, textAlign: "center", marginTop: spacing.lg },
   error: {
     color: color.alert,
     backgroundColor: color.alertSoft,
-    padding: 10,
-    marginHorizontal: 12,
-    marginBottom: 10,
+    padding: spacing.sm,
+    marginHorizontal: spacing.md,
+    marginBottom: spacing.sm,
     borderRadius: 8,
   },
   sender: {

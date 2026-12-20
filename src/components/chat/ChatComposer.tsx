@@ -3,6 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import InputField from "@/components/InputField";
 import { StyledButton } from "@/components/StyledButton";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface ChatComposerProps {
   draft: string;
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-end",
     gap: 8,
-    padding: 12,
+    padding: spacing.md,
     borderTopWidth: 1,
     borderTopColor: color.line,
   },

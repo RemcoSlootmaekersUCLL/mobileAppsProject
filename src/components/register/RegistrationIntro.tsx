@@ -1,6 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { Text } from "@/components/primitives/Text";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 export default function RegistrationIntro() {
   return (
@@ -22,6 +23,6 @@ export default function RegistrationIntro() {
 const styles = StyleSheet.create({
   container: {
     gap: 8,
-    marginBottom: 4,
+    marginBottom: spacing.xs,
   },
 });

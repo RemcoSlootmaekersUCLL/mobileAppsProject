@@ -7,6 +7,7 @@ import {
 } from "react-native";
 import { Text } from "@/components/primitives/Text";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface InputFieldProps {
   label?: string;
@@ -75,8 +76,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: color.surface,
     color: color.ink,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
     fontSize: 16,
   },
 });

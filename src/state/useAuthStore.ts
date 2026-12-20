@@ -25,7 +25,14 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
   },
   logout: async () => {
-    await logoutService();
-    set({ user: null, isAuthenticated: false });
+    set({ isAuthenticated: false });
+
+    try {
+      await logoutService();
+      set({ user: null });
+    } catch (error) {
+      set({ isAuthenticated: true });
+      throw error;
+    }
   },
 }));

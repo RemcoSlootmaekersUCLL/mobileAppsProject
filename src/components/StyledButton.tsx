@@ -3,6 +3,7 @@ import { Spinner } from "./primitives/Spinner";
 import { Text } from "./primitives/Text";
 import { ReactNode } from "react";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface StyledButtonProps {
   label: ReactNode;
@@ -62,8 +63,8 @@ const styles = StyleSheet.create({
   base: {
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: 16,
-    paddingHorizontal: 10,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.md,
     borderRadius: 14,
   },
   primary: {},

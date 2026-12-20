@@ -1,4 +1,5 @@
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 import { StyleSheet, Text, View } from "react-native";
 
 const PILLARS = [
@@ -59,11 +60,11 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, color: color.ink },
   intro: {
     fontSize: 15,
-    lineHeight: 22,
+    lineHeight: spacing.md,
     color: color.muted,
-    marginTop: 6,
+    marginTop: spacing.xs,
   },
-  list: { marginTop: 8 },
+  list: { marginTop: spacing.sm },
 
   row: { flexDirection: "row" },
   rail: { alignItems: "center", width: 36 },
@@ -75,18 +76,28 @@ const styles = StyleSheet.create({
     borderColor: color.muted,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 16,
+    marginTop: spacing.md,
   },
   numberText: { fontSize: 14, fontWeight: "600", color: color.muted },
-  line: { flex: 1, width: 1.5, backgroundColor: color.line, marginTop: 4 },
+  line: {
+    flex: 1,
+    width: 1.5,
+    backgroundColor: color.line,
+    marginTop: spacing.xs,
+  },
 
-  body: { flex: 1, paddingTop: 16, paddingBottom: 8, paddingLeft: 10 },
+  body: {
+    flex: 1,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.sm,
+    paddingLeft: spacing.sm,
+  },
   pillarTitle: { fontSize: 16, fontWeight: "600", color: color.ink },
   pillarText: {
     fontSize: 15,
-    lineHeight: 21,
+    lineHeight: spacing.lg,
     color: color.muted,
-    marginTop: 3,
+    marginTop: spacing.xs,
   },
 });
 

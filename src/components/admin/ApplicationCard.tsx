@@ -3,6 +3,7 @@ import { StyledButton } from "@/components/StyledButton";
 import { Text } from "@/components/primitives/Text";
 import type { ApplicationDecision, PsychologistApplication } from "@/types";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface Props {
   application: PsychologistApplication;
@@ -57,8 +58,8 @@ const styles = StyleSheet.create({
     borderColor: color.line,
     borderWidth: 1,
     borderRadius: 16,
-    padding: 18,
+    padding: spacing.md,
     gap: 8,
   },
-  actions: { gap: 10, marginTop: 8 },
+  actions: { gap: 10, marginTop: spacing.xs },
 });

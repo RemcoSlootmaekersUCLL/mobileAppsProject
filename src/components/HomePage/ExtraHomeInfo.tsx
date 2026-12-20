@@ -1,4 +1,5 @@
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 import { Text, View, StyleSheet } from "react-native";
 
 const RETENTION_DAYS = 7; // retention policy
@@ -30,9 +31,7 @@ const ExtraHomeInfo = () => {
   return (
     <>
       {/* How it works */}
-      <Text style={[styles.sectionTitle, styles.sectionGap]}>
-        Hoe het werkt
-      </Text>
+      <Text style={styles.sectionTitle}>Hoe het werkt</Text>
       <View>
         {STEPS.map((step, i) => (
           <View key={step.title} style={styles.step}>
@@ -51,7 +50,7 @@ const ExtraHomeInfo = () => {
       </View>
 
       {/* Privacy */}
-      <Text style={[styles.sectionTitle, styles.sectionGap]}>Jouw privacy</Text>
+      <Text style={styles.sectionTitle}>Jouw privacy</Text>
       <View style={styles.privacyList}>
         {PRIVACY.map((line) => (
           <Text key={line} style={styles.privacyItem}>
@@ -69,12 +68,10 @@ const ExtraHomeInfo = () => {
 
 const styles = StyleSheet.create({
   sectionTitle: {
-    fontFamily: "serif",
     fontSize: 22,
     color: color.ink,
-    marginTop: 30,
+    marginTop: spacing.lg,
   },
-  sectionGap: { marginTop: 40 },
   step: { flexDirection: "row" },
   stepRail: { alignItems: "center", width: 36 },
   stepNumber: {
@@ -85,29 +82,34 @@ const styles = StyleSheet.create({
     borderColor: color.muted,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 16,
+    marginTop: spacing.md,
   },
   stepNumberText: { fontSize: 14, fontWeight: "600", color: color.ink },
   stepLine: {
     flex: 1,
     width: 1.5,
     backgroundColor: color.line,
-    marginTop: 4,
+    marginTop: spacing.xs,
   },
-  stepBody: { flex: 1, paddingTop: 16, paddingBottom: 8, paddingLeft: 10 },
+  stepBody: {
+    flex: 1,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.sm,
+    paddingLeft: spacing.sm,
+  },
   stepTitle: { fontSize: 16, fontWeight: "600", color: color.ink },
   stepText: {
     fontSize: 15,
     lineHeight: 21,
     color: color.muted,
-    marginTop: 3,
+    marginTop: spacing.xs,
   },
 
-  privacyList: { marginTop: 12 },
+  privacyList: { marginTop: spacing.sm },
   privacyItem: {
     fontSize: 15,
     color: color.ink,
-    paddingVertical: 11,
+    paddingVertical: spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: color.line,
   },
@@ -115,7 +117,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     color: color.muted,
-    marginTop: 18,
+    marginTop: spacing.md,
   },
 });
 export default ExtraHomeInfo;

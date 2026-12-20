@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { StyledButton } from "../StyledButton";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface ChatHeaderProps {
   isPsychologist: boolean;
@@ -48,7 +49,7 @@ export function ChatHeader({
 
 const styles = StyleSheet.create({
   header: {
-    padding: 18,
+    padding: spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: color.line,
   },
@@ -56,9 +57,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
-  back: { color: color.ink, marginBottom: 8 },
+  back: { color: color.ink, marginBottom: spacing.sm },
   title: { color: color.ink, fontSize: 22, fontWeight: "600" },
-  subtitle: { color: color.muted, marginTop: 4 },
+  subtitle: { color: color.muted, marginTop: spacing.xs },
 });

@@ -1,4 +1,5 @@
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 import { Text, Pressable, StyleSheet, View } from "react-native";
 
 type Props = {
@@ -49,25 +50,29 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 23,
     color: color.muted,
-    marginTop: 12,
+    marginTop: spacing.sm,
     maxWidth: 340,
   },
 
   nickPanel: {
     backgroundColor: color.primarySoft,
     borderRadius: 22,
-    paddingVertical: 20,
-    paddingHorizontal: 20,
-    marginTop: 26,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.md,
+    marginTop: spacing.lg,
   },
   nickLabel: { fontSize: 14, color: color.muted },
   nickName: {
     fontFamily: "serif",
     fontSize: 30,
     color: color.ink,
-    marginTop: 4,
+    marginTop: spacing.xs,
   },
-  nickButton: { alignSelf: "flex-start", marginTop: 12, paddingVertical: 6 },
+  nickButton: {
+    alignSelf: "flex-start",
+    marginTop: spacing.xs,
+    paddingVertical: spacing.xs,
+  },
   nickButtonText: {
     fontSize: 15,
     color: color.muted,

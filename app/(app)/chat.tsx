@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
@@ -27,7 +27,8 @@ export default function ChatScreen() {
     : params.conversationId;
 
   const role = useAuthStore((state) => state.user?.role);
-  const isPsychologist = role === "psychologist";
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isPsychologist = useRef(role === "psychologist").current;
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
@@ -78,7 +79,10 @@ export default function ChatScreen() {
       return;
     }
 
+    if (isPsychologist && !isAuthenticated) return;
     if (!isPsychologist && !guestToken) return;
+
+    setConnectedConversationId(conversationId);
 
     let active = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -91,11 +95,6 @@ export default function ChatScreen() {
 
         if (active) {
           setChatSnapshot(result);
-          if (!isPsychologist) {
-            setConnectedConversationId(
-              result.isConnected ? conversationId! : null,
-            );
-          }
           setError(null);
         }
       } catch (requestError) {
@@ -119,7 +118,13 @@ export default function ChatScreen() {
       active = false;
       if (timer) clearTimeout(timer);
     };
-  }, [conversationId, guestToken, isPsychologist, setConnectedConversationId]);
+  }, [
+    conversationId,
+    guestToken,
+    isPsychologist,
+    isAuthenticated,
+    setConnectedConversationId,
+  ]);
 
   async function handleSend() {
     const body = draft.trim();

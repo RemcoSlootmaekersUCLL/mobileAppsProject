@@ -1,4 +1,5 @@
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 import { StyleSheet, View, Text } from "react-native";
 
 const EXPECTATIONS = [
@@ -50,21 +51,21 @@ const Expectations = () => {
 
 const styles = StyleSheet.create({
   title: { fontSize: 22, color: color.ink },
-  list: { marginTop: 8 },
+  list: { marginTop: spacing.sm },
 
-  item: { paddingVertical: 18 },
+  item: { paddingVertical: spacing.md },
   divider: { borderTopWidth: 1, borderTopColor: color.line },
 
   itemTitle: {
     fontSize: 18,
-    lineHeight: 24,
+    lineHeight: spacing.lg,
     color: color.ink,
   },
   itemBody: {
     fontSize: 15,
-    lineHeight: 23,
+    lineHeight: spacing.lg,
     color: color.muted,
-    marginTop: 6,
+    marginTop: spacing.sm,
   },
 });
 

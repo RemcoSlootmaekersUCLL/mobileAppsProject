@@ -11,6 +11,7 @@ import {
   View,
 } from "react-native";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 const CRISIS_LINES = [
   {
@@ -166,22 +167,26 @@ const styles = StyleSheet.create({
     backgroundColor: color.canvas,
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
-    paddingHorizontal: 22,
-    paddingTop: 26,
-    paddingBottom: 34,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.xl,
   },
-  sheetHeader: { marginBottom: 14 },
+  sheetHeader: { marginBottom: spacing.md },
   lineRow: {
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: color.surface,
     borderRadius: 14,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    marginBottom: 10,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.sm,
   },
-  lineInfo: { flex: 1, paddingRight: 12 },
-  sheetClose: { alignItems: "center", paddingVertical: 14, marginTop: 4 },
+  lineInfo: { flex: 1, paddingRight: spacing.md },
+  sheetClose: {
+    alignItems: "center",
+    paddingVertical: spacing.md,
+    marginTop: spacing.xs,
+  },
   overlay: {
     flex: 1,
     justifyContent: "flex-end",

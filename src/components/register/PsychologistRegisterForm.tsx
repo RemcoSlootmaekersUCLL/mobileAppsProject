@@ -5,6 +5,7 @@ import InputField from "@/components/InputField";
 import type { PsychologistRegistration } from "@/types/PsychologistRegistration";
 import { useState } from "react";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface Props {
   form: PsychologistRegistration;
@@ -156,12 +157,12 @@ const styles = StyleSheet.create({
     borderColor: color.line,
     borderWidth: 1,
     borderRadius: 16,
-    padding: 18,
+    padding: spacing.md,
     gap: 12,
   },
   error: {
     borderRadius: 10,
     backgroundColor: color.alertSoft,
-    padding: 12,
+    padding: spacing.md,
   },
 });

@@ -4,6 +4,7 @@ import { Text } from "@/components/primitives/Text";
 import type { ApplicationDecision, PsychologistApplication } from "@/types";
 import ApplicationCard from "./ApplicationCard";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 interface Props {
   applications: PsychologistApplication[];
@@ -27,6 +28,7 @@ export default function ApplicationOverview({
 }: Props) {
   return (
     <ScrollView
+      style={styles.scroll}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
@@ -83,10 +85,18 @@ export default function ApplicationOverview({
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 22, paddingTop: 16, paddingBottom: 28, gap: 16 },
+  scroll: {
+    flex: 1,
+  },
+  content: {
+    padding: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
+    gap: 16,
+  },
   error: {
     backgroundColor: color.alertSoft,
     borderRadius: 10,
-    padding: 12,
+    padding: spacing.md,
   },
 });

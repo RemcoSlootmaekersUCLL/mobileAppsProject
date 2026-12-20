@@ -1,4 +1,4 @@
-import { Tabs } from "expo-router";
+import { router, Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "@/state/useAuthStore";
 import { Alert } from "react-native";
@@ -11,6 +11,9 @@ export default function AppLayout() {
   const role = useAuthStore((state) => state.user?.role);
   const connectedConversationId = useChatStore(
     (state) => state.connectedConversationId,
+  );
+  const setConnectedConversationId = useChatStore(
+    (state) => state.setConnectedConversationId,
   );
 
   return (
@@ -101,9 +104,18 @@ export default function AppLayout() {
             if (!isAuthenticated) return;
 
             event.preventDefault();
-            void logout().catch(() => {
-              Alert.alert("Uitloggen mislukt.", "Probeer opnieuw.");
-            });
+
+            const previousConversationId = connectedConversationId;
+            setConnectedConversationId(null);
+
+            void logout()
+              .then(() => {
+                router.replace("/");
+              })
+              .catch(() => {
+                setConnectedConversationId(previousConversationId);
+                Alert.alert("Uitloggen mislukt.", "Probeer opnieuw.");
+              });
           },
         }}
       />

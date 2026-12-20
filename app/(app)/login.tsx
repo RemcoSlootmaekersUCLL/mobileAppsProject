@@ -8,6 +8,7 @@ import { LoginRequest } from "@/types";
 import { router } from "expo-router";
 import LoginForm from "@/components/login/LoginForm";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 const initialForm: LoginRequest = {
   email: "",
@@ -63,14 +64,14 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flexGrow: 1,
-    paddingHorizontal: 22,
-    paddingTop: 16,
-    paddingBottom: 28,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
     gap: 16,
   },
   error: {
     borderRadius: 10,
     backgroundColor: color.alertSoft,
-    padding: 12,
+    padding: spacing.md,
   },
 });

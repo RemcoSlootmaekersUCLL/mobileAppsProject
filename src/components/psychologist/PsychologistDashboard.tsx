@@ -13,6 +13,7 @@ import Header from "@/components/Header";
 import { claimPsychologistChat, listPsychologistChats } from "@/services";
 import type { PsychologistChat } from "@/types/PsychologistChat";
 import { color } from "@/theme/colors";
+import { spacing } from "@/theme/spacing";
 
 export default function PsychologistDashboard() {
   const [available, setAvailable] = useState<PsychologistChat[]>([]);
@@ -165,7 +166,11 @@ export default function PsychologistDashboard() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: color.canvas },
-  content: { padding: 22, paddingTop: 16, paddingBottom: 28, gap: 12 },
+  content: {
+    padding: spacing.xl,
+    paddingBottom: spacing.lg,
+    gap: 12,
+  },
   headingRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -173,12 +178,12 @@ const styles = StyleSheet.create({
   },
   title: { color: color.ink, fontSize: 24, fontWeight: "700" },
   refresh: { color: color.surface, fontWeight: "600" },
-  loader: { marginTop: 24 },
+  loader: { marginTop: spacing.xs },
   sectionTitle: {
     color: color.ink,
     fontSize: 18,
     fontWeight: "600",
-    marginTop: 12,
+    marginTop: spacing.md,
   },
   card: {
     backgroundColor: color.surface,
@@ -186,7 +191,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     gap: 10,
-    padding: 16,
+    padding: spacing.md,
   },
   topic: { color: color.ink, fontSize: 17, fontWeight: "600" },
   nickname: { color: color.muted, fontSize: 15 },
@@ -194,17 +199,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: color.primary,
     borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.md,
   },
   disabledButton: { opacity: 0.6 },
   buttonText: { color: color.surface, fontWeight: "600" },
-  empty: { color: color.muted, paddingVertical: 8 },
+  empty: { color: color.muted, paddingVertical: spacing.sm },
   error: {
     backgroundColor: color.alertSoft,
     borderRadius: 10,
     color: color.alert,
-    padding: 12,
+    padding: spacing.sm,
   },
-  openChat: { color: color.primary, fontWeight: "600", marginTop: 4 },
+  openChat: { color: color.primary, fontWeight: "600", marginTop: spacing.xs },
 });
