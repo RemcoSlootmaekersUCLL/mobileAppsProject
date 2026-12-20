@@ -23,15 +23,13 @@ export function ChatHeader({
           <Text style={styles.back}>Terug</Text>
         </Pressable>
 
-        {!isPsychologist && (
-          <StyledButton
-            label="Crisishulp"
-            onPress={onOpenCrisis}
-            backgroundColor={color.crisisSoft}
-            textColor={color.crisis}
-            accessibilityLabel="Open crisishulp"
-          />
-        )}
+        <StyledButton
+          label="Crisishulp"
+          onPress={onOpenCrisis}
+          backgroundColor={color.crisisSoft}
+          textColor={color.crisis}
+          accessibilityLabel="Open crisishulp"
+        />
       </View>
 
       <Text style={styles.title}>
