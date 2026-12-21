@@ -16,6 +16,7 @@ import { spacing } from "@/theme/spacing";
 import { useAppColors } from "@/hooks/useAppColors";
 import { AppColors } from "@/theme/colors";
 import { StyledButton } from "../StyledButton";
+import { useChatStore } from "@/state/useChatStore";
 
 export default function PsychologistDashboard() {
   const [available, setAvailable] = useState<PsychologistChat[]>([]);
@@ -78,12 +79,13 @@ export default function PsychologistDashboard() {
         <Pressable
           key={chat.id}
           style={styles.card}
-          onPress={() =>
+          onPress={() => {
+            useChatStore.getState().setActiveConversationId(chat.id);
             router.push({
               pathname: "/chat",
               params: { conversationId: chat.id },
-            })
-          }
+            });
+          }}
           accessibilityRole="button"
           accessibilityLabel={`Open gesprek over ${chat.topic}`}
         >
