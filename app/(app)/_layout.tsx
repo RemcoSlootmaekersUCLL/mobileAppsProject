@@ -16,8 +16,8 @@ import { useAppColors } from "@/hooks/useAppColors";
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const role = useAuthStore((state) => state.user?.role);
-  const connectedConversationId = useChatStore(
-    (state) => state.connectedConversationId,
+  const activeConversationId = useChatStore(
+    (state) => state.activeConversationId,
   );
 
   const [biometricUnlocked, setBiometricUnlocked] = useState<boolean>(false);
@@ -170,10 +170,10 @@ export default function AppLayout() {
       <Tabs.Screen
         name="chat"
         options={{
-          href: connectedConversationId
+          href: activeConversationId
             ? {
                 pathname: "/chat",
-                params: { conversationId: connectedConversationId },
+                params: { conversationId: activeConversationId },
               }
             : null,
           title: "Chat",

@@ -13,6 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { spacing } from "@/theme/spacing";
 import { useAppColors } from "@/hooks/useAppColors";
 import { AppColors } from "@/theme/colors";
+import { useChatStore } from "@/state/useChatStore";
 
 const ADJECTIVES = [
   "Stille",
@@ -81,24 +82,23 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
     setStarting(true);
     setStartError(null);
 
-    let stage = "create-conversation";
-
     try {
       const conversation = await createGuestConversation({
         nickname,
         topic: selectedTopic,
       });
 
-      stage = "save-guest-access";
       await saveGuestAccess(conversation);
 
-      stage = "navigate-to-chat";
+      useChatStore
+        .getState()
+        .setActiveConversationId(conversation.conversationId);
+
       router.push({
         pathname: "/chat",
         params: { conversationId: conversation.conversationId },
       });
     } catch (error) {
-      console.error(`Conversation startup failed at ${stage}`, error);
       setStartError(
         "Het gesprek kon niet gestart worden. Probeer het opnieuw.",
       );
