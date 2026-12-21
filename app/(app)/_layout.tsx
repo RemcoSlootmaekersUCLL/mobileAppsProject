@@ -1,9 +1,17 @@
 import { router, Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "@/state/useAuthStore";
-import { Alert } from "react-native";
+import { Alert, Platform } from "react-native";
 import { useChatStore } from "@/state/useChatStore";
 import { color } from "@/theme/colors";
+import React, { useEffect, useState } from "react";
+import { supabase } from "@/services";
+import {
+  authenticateAsync,
+  hasHardwareAsync,
+  isEnrolledAsync,
+} from "expo-local-authentication";
+import BiometricUnlockScreen from "./BiometricUnlockScreen";
 
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -15,6 +23,60 @@ export default function AppLayout() {
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
+
+  const [biometricUnlocked, setBiometricUnlocked] = useState<boolean>(false);
+  const [isUnlocking, setIsUnlocking] = useState<boolean>(false);
+  const [biometricError, setBiometricError] = useState<string | null>(null);
+  const requiresBiometricUnlock = Platform.OS === "android" && isAuthenticated;
+
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      useAuthStore.getState().restoreSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  async function unlockWithBiometrics() {
+    setIsUnlocking(false);
+    setBiometricError(null);
+
+    try {
+      const hasHardware = await hasHardwareAsync();
+      const isEnrolled = await isEnrolledAsync();
+
+      if (!hasHardware || !isEnrolled) {
+        setBiometricError(
+          "Stel biometrie (vingerafdruk of face-ID) in in je instellingen.",
+        );
+      }
+
+      const res = await authenticateAsync({
+        promptMessage: "Unlock AnoTalks",
+        cancelLabel: "Cancel",
+      });
+
+      if (res.success) {
+        setBiometricUnlocked(true);
+      } else {
+        setBiometricError("Verificatie niet compleet. Probeer a.u.b. opnieuw.");
+      }
+    } finally {
+      setIsUnlocking(false);
+    }
+  }
+
+  if (requiresBiometricUnlock && !biometricUnlocked) {
+    return (
+      <BiometricUnlockScreen
+        onUnlock={() => void unlockWithBiometrics()}
+        isUnlocking={isUnlocking}
+        error={biometricError}
+      />
+    );
+  }
 
   return (
     <Tabs
@@ -139,6 +201,7 @@ export default function AppLayout() {
           ),
         }}
       />
+      <Tabs.Screen name="BiometricUnlockScreen" options={{ href: null }} />
     </Tabs>
   );
 }

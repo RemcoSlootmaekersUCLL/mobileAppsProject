@@ -1,5 +1,6 @@
 import type { AppRole, User } from "../types/User";
 import { supabase } from "./pingService";
+import type { AuthUser as SupabaseUser } from "@supabase/supabase-js";
 
 export async function login(email: string, password: string): Promise<User> {
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -13,10 +14,26 @@ export async function login(email: string, password: string): Promise<User> {
     throw new Error("Er ging iets mis. Probeer het opnieuw of contacteer ons.");
   }
 
-  const metadata = data.user.user_metadata ?? {};
-  const appRole: AppRole = data.user.app_metadata?.app_role;
-  const role =
-    appRole === "admin" || appRole === "psychologist" ? appRole : null;
+  return mapSupabaseUser(data.user, data.session.access_token, email);
+}
+
+export async function logout(): Promise<void> {
+  const { error } = await supabase.auth.signOut({ scope: "local" });
+  if (error) throw error;
+}
+
+function isAppRole(value: unknown): value is AppRole {
+  return value === "admin" || value === "psychologist";
+}
+
+export function mapSupabaseUser(
+  authUser: SupabaseUser,
+  accessToken: string,
+  fallbackEmail?: string,
+): User {
+  const metadata = authUser.user_metadata ?? {};
+  const email = authUser.email ?? fallbackEmail?.trim() ?? "";
+
   const firstName =
     typeof metadata.first_name === "string" ? metadata.first_name.trim() : "";
   const lastName =
@@ -25,19 +42,16 @@ export async function login(email: string, password: string): Promise<User> {
     typeof metadata.name === "string" ? metadata.name.trim() : "";
 
   return {
-    id: data.user.id,
-    email: data.user.email ?? email.trim(),
+    id: authUser.id,
+    email,
     name:
       [firstName, lastName].filter(Boolean).join(" ") ||
       metadataName ||
-      data.user.email ||
-      email.trim(),
-    token: data.session.access_token,
-    role,
+      email ||
+      "User",
+    token: accessToken,
+    role: isAppRole(authUser.app_metadata?.app_role)
+      ? authUser.app_metadata.app_role
+      : null,
   };
-}
-
-export async function logout(): Promise<void> {
-  const { error } = await supabase.auth.signOut({ scope: "local" });
-  if (error) throw error;
 }
