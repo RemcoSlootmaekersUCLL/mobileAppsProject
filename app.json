@@ -7,15 +7,13 @@
     "scheme": "anotalks",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
+      "package": "com.remcoslootmaekers.anotalks",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "foregroundImage": "./assets/favicon.png",
-        "backgroundColor": "#FFF9F4",
-        "softwareKeyboardLayoutMode": "resize",
-        "edgeToEdgeEnabled": true
+        "backgroundColor": "#FFF9F4"
       }
     },
     "web": {
