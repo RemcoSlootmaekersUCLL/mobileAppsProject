@@ -1,7 +1,7 @@
 import { router, Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "@/state/useAuthStore";
-import { Alert } from "react-native";
+import { Alert, Platform } from "react-native";
 import { useChatStore } from "@/state/useChatStore";
 import { color } from "@/theme/colors";
 import React, { useEffect, useState } from "react";
@@ -27,6 +27,7 @@ export default function AppLayout() {
   const [biometricUnlocked, setBiometricUnlocked] = useState<boolean>(false);
   const [isUnlocking, setIsUnlocking] = useState<boolean>(false);
   const [biometricError, setBiometricError] = useState<string | null>(null);
+  const requiresBiometricUnlock = Platform.OS === "android" && isAuthenticated;
 
   useEffect(() => {
     const {
@@ -67,7 +68,7 @@ export default function AppLayout() {
     }
   }
 
-  if (isAuthenticated && !biometricUnlocked) {
+  if (requiresBiometricUnlock && !biometricUnlocked) {
     return (
       <BiometricUnlockScreen
         onUnlock={() => void unlockWithBiometrics()}
