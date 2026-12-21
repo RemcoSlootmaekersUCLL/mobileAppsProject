@@ -8,9 +8,6 @@ export const color = {
   primary: "#2F7D6D",
   primarySoft: "#DCEBE4",
 
-  peach: "#F7DCCB",
-  butter: "#F8EFCF",
-
   line: "#E7DED5",
 
   crisis: "#A8433B",
