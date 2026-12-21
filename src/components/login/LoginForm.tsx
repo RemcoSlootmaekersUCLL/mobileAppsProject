@@ -151,6 +151,7 @@ function createStyles(colors: AppColors) {
       borderRadius: 10,
       backgroundColor: colors.alertSoft,
       padding: spacing.md,
+      color: colors.alert,
     },
   });
 }

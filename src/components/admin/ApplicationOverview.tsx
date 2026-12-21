@@ -103,6 +103,7 @@ function createStyles(colors: AppColors) {
       backgroundColor: colors.alertSoft,
       borderRadius: 10,
       padding: spacing.md,
+      color: colors.alert,
     },
   });
 }

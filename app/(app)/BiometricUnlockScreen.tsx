@@ -77,6 +77,7 @@ function createStyles(colors: AppColors) {
       padding: spacing.md,
       borderRadius: 10,
       backgroundColor: colors.alertSoft,
+      color: colors.alert,
     },
   });
 }
