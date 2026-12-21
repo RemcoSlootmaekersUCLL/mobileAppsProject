@@ -13,6 +13,7 @@ docs
 *.pem
 .env
 .env.local
+.temp
 npm-debug.*
 yarn-debug.*
 yarn-error.*
