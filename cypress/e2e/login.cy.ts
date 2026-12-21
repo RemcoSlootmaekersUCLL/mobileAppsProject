@@ -19,23 +19,23 @@ describe("Login", () => {
       .should("be.visible")
       .and("contain.text", "Vul alle velden in.");
   });
-});
 
-it("shows an error when Supabase rejects the credentials", () => {
-  cy.intercept("POST", "**/auth/v1/token*", {
-    statusCode: 400,
-    body: {
-      code: "invalid_credentials",
-      message: "Invalid login credentials",
-    },
-  }).as("loginRequest");
+  it("shows an error when Supabase rejects the credentials", () => {
+    cy.intercept("POST", "**/auth/v1/token*", {
+      statusCode: 400,
+      body: {
+        code: "invalid_credentials",
+        message: "Invalid login credentials",
+      },
+    }).as("loginRequest");
 
-  cy.get('[data-testid="email-input"]').type("wrong@example.com");
-  cy.get('[data-testid="password-input"]').type("wrong-password");
-  cy.get('[data-testid="login-button"]').click();
+    cy.get('[data-testid="email-input"]').type("wrong@example.com");
+    cy.get('[data-testid="password-input"]').type("wrong-password");
+    cy.get('[data-testid="login-button"]').click();
 
-  cy.wait("@loginRequest");
-  cy.get('[role="alert"]')
-    .should("be.visible")
-    .and("contain.text", "Inloggen mislukt.");
+    cy.wait("@loginRequest");
+    cy.get('[role="alert"]')
+      .should("be.visible")
+      .and("contain.text", "Inloggen mislukt.");
+  });
 });
