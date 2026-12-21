@@ -10,8 +10,9 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 const CRISIS_LINES = [
   {
@@ -42,6 +43,8 @@ const CrisisModal = ({ visible, onClose }: Props) => {
   const hasOpened = useRef(false);
   const backdropOpacity = useRef(new Animated.Value(0)).current;
   const sheetTranslateY = useRef(new Animated.Value(height)).current;
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   useEffect(() => {
     let animation: Animated.CompositeAnimation | undefined;
@@ -161,40 +164,42 @@ const CrisisModal = ({ visible, onClose }: Props) => {
   );
 };
 
-const styles = StyleSheet.create({
-  pressed: { opacity: 0.75 },
-  sheet: {
-    backgroundColor: color.canvas,
-    borderTopLeftRadius: 26,
-    borderTopRightRadius: 26,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.lg,
-    paddingBottom: spacing.xl,
-  },
-  sheetHeader: { marginBottom: spacing.md },
-  lineRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: color.surface,
-    borderRadius: 14,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.md,
-    marginBottom: spacing.sm,
-  },
-  lineInfo: { flex: 1, paddingRight: spacing.md },
-  sheetClose: {
-    alignItems: "center",
-    paddingVertical: spacing.md,
-    marginTop: spacing.xs,
-  },
-  overlay: {
-    flex: 1,
-    justifyContent: "flex-end",
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: color.backdrop,
-  },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    pressed: { opacity: 0.75 },
+    sheet: {
+      backgroundColor: colors.canvas,
+      borderTopLeftRadius: 26,
+      borderTopRightRadius: 26,
+      paddingHorizontal: spacing.lg,
+      paddingTop: spacing.lg,
+      paddingBottom: spacing.xl,
+    },
+    sheetHeader: { marginBottom: spacing.md },
+    lineRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      backgroundColor: colors.surface,
+      borderRadius: 14,
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.md,
+      marginBottom: spacing.sm,
+    },
+    lineInfo: { flex: 1, paddingRight: spacing.md },
+    sheetClose: {
+      alignItems: "center",
+      paddingVertical: spacing.md,
+      marginTop: spacing.xs,
+    },
+    overlay: {
+      flex: 1,
+      justifyContent: "flex-end",
+    },
+    backdrop: {
+      ...StyleSheet.absoluteFillObject,
+      backgroundColor: colors.backdrop,
+    },
+  });
+}
 
 export default CrisisModal;

@@ -1,4 +1,5 @@
-import { color } from "@/theme/colors";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
 import { StyleSheet, View, Text } from "react-native";
 
@@ -11,6 +12,9 @@ const EXPECTATIONS = [
 ];
 
 const Expectations = () => {
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   return (
     <View>
       <Text style={styles.title}>1. Je verwachtingen</Text>
@@ -26,29 +30,31 @@ const Expectations = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  title: { fontSize: 22, color: color.ink },
-  list: { marginTop: spacing.sm },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    title: { fontSize: 22, color: colors.ink },
+    list: { marginTop: spacing.sm },
 
-  item: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    paddingVertical: spacing.sm,
-  },
-  divider: { borderTopWidth: 1, borderTopColor: color.line },
+    item: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      paddingVertical: spacing.sm,
+    },
+    divider: { borderTopWidth: 1, borderTopColor: colors.line },
 
-  bullet: {
-    width: 22,
-    fontSize: 18,
-    lineHeight: 24,
-    color: color.ink,
-  },
-  itemTitle: {
-    flex: 1,
-    fontSize: 17,
-    lineHeight: spacing.lg,
-    color: color.ink,
-  },
-});
+    bullet: {
+      width: 22,
+      fontSize: 18,
+      lineHeight: 24,
+      color: colors.ink,
+    },
+    itemTitle: {
+      flex: 1,
+      fontSize: 17,
+      lineHeight: spacing.lg,
+      color: colors.ink,
+    },
+  });
+}
 
 export default Expectations;

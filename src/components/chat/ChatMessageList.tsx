@@ -6,10 +6,11 @@ import {
   View,
 } from "react-native";
 import type { ChatMessage } from "@/types";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
 import { useCallback, useRef } from "react";
 import { useFocusEffect } from "expo-router";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 interface ChatMessageListProps {
   loading: boolean;
@@ -29,6 +30,8 @@ export function ChatMessageList({
   participantName,
 }: ChatMessageListProps) {
   const listRef = useRef<FlatList<ChatMessage>>(null);
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   useFocusEffect(
     useCallback(() => {
@@ -43,7 +46,7 @@ export function ChatMessageList({
   );
 
   if (loading) {
-    return <ActivityIndicator style={styles.loader} color={color.muted} />;
+    return <ActivityIndicator style={styles.loader} color={colors.muted} />;
   }
 
   if (!hasSnapshot) {
@@ -103,37 +106,39 @@ export function ChatMessageList({
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-  loader: { flex: 1 },
-  list: { flex: 1 },
-  messageList: {
-    padding: spacing.md,
-    gap: 10,
-    flexGrow: 1,
-    justifyContent: "flex-end",
-  },
-  bubble: { maxWidth: "82%", padding: spacing.sm, borderRadius: 16 },
-  ownBubble: {
-    alignSelf: "flex-end",
-    backgroundColor: color.primarySoft,
-  },
-  otherBubble: {
-    alignSelf: "flex-start",
-    backgroundColor: color.surface,
-  },
-  messageText: { color: color.ink, fontSize: 16 },
-  empty: { color: color.muted, textAlign: "center", marginTop: spacing.lg },
-  error: {
-    color: color.alert,
-    backgroundColor: color.alertSoft,
-    padding: spacing.sm,
-    marginHorizontal: spacing.md,
-    marginBottom: spacing.sm,
-    borderRadius: 8,
-  },
-  sender: {
-    color: color.muted,
-    fontSize: 12,
-  },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    container: { flex: 1 },
+    loader: { flex: 1 },
+    list: { flex: 1 },
+    messageList: {
+      padding: spacing.md,
+      gap: 10,
+      flexGrow: 1,
+      justifyContent: "flex-end",
+    },
+    bubble: { maxWidth: "82%", padding: spacing.sm, borderRadius: 16 },
+    ownBubble: {
+      alignSelf: "flex-end",
+      backgroundColor: colors.primarySoft,
+    },
+    otherBubble: {
+      alignSelf: "flex-start",
+      backgroundColor: colors.surface,
+    },
+    messageText: { color: colors.ink, fontSize: 16 },
+    empty: { color: colors.muted, textAlign: "center", marginTop: spacing.lg },
+    error: {
+      color: colors.alert,
+      backgroundColor: colors.alertSoft,
+      padding: spacing.sm,
+      marginHorizontal: spacing.md,
+      marginBottom: spacing.sm,
+      borderRadius: 8,
+    },
+    sender: {
+      color: colors.muted,
+      fontSize: 12,
+    },
+  });
+}

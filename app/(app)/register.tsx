@@ -8,8 +8,8 @@ import { registerPsychologist } from "@/services";
 import type { PsychologistRegistration } from "@/types/PsychologistRegistration";
 import Header from "@/components/Header";
 import PsychologistRegistrationForm from "@/components/register/PsychologistRegisterForm";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
 
 const initialForm: PsychologistRegistration = {
   firstName: "",
@@ -24,6 +24,7 @@ export default function RegisterPage() {
   const [passwordConfirmation, setPasswordConfirmation] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const { colors } = useAppColors();
 
   function updateField(field: keyof PsychologistRegistration, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -40,7 +41,10 @@ export default function RegisterPage() {
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top"]}>
+    <SafeAreaView
+      style={[styles.safe, { backgroundColor: colors.canvas }]}
+      edges={["top"]}
+    >
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
@@ -71,7 +75,6 @@ export default function RegisterPage() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: color.canvas,
   },
   content: {
     paddingHorizontal: spacing.lg,

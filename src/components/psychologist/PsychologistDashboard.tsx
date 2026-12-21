@@ -12,8 +12,10 @@ import { router, useFocusEffect } from "expo-router";
 import Header from "@/components/Header";
 import { claimPsychologistChat, listPsychologistChats } from "@/services";
 import type { PsychologistChat } from "@/types/PsychologistChat";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
+import { StyledButton } from "../StyledButton";
 
 export default function PsychologistDashboard() {
   const [available, setAvailable] = useState<PsychologistChat[]>([]);
@@ -21,6 +23,8 @@ export default function PsychologistDashboard() {
   const [loading, setLoading] = useState(true);
   const [claimingId, setClaimingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -126,7 +130,15 @@ export default function PsychologistDashboard() {
             disabled={loading}
             accessibilityRole="button"
           >
-            <Text style={styles.refresh}>Vernieuwen</Text>
+            {!loading ? (
+              <StyledButton
+                label="Vernieuwen"
+                variant="secondary"
+                onPress={() => void refresh()}
+                backgroundColor={colors.primary}
+                textColor={colors.surface}
+              />
+            ) : null}
           </Pressable>
         </View>
 
@@ -136,7 +148,7 @@ export default function PsychologistDashboard() {
           <ActivityIndicator
             style={styles.loader}
             size="large"
-            color={color.primary}
+            color={colors.primary}
           />
         ) : (
           <>
@@ -164,52 +176,58 @@ export default function PsychologistDashboard() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.canvas },
-  content: {
-    padding: spacing.xl,
-    paddingBottom: spacing.lg,
-    gap: 12,
-  },
-  headingRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  title: { color: color.ink, fontSize: 24, fontWeight: "700" },
-  refresh: { color: color.surface, fontWeight: "600" },
-  loader: { marginTop: spacing.xs },
-  sectionTitle: {
-    color: color.ink,
-    fontSize: 18,
-    fontWeight: "600",
-    marginTop: spacing.md,
-  },
-  card: {
-    backgroundColor: color.surface,
-    borderColor: color.line,
-    borderRadius: 12,
-    borderWidth: 1,
-    gap: 10,
-    padding: spacing.md,
-  },
-  topic: { color: color.ink, fontSize: 17, fontWeight: "600" },
-  nickname: { color: color.muted, fontSize: 15 },
-  button: {
-    alignItems: "center",
-    backgroundColor: color.primary,
-    borderRadius: 10,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.md,
-  },
-  disabledButton: { opacity: 0.6 },
-  buttonText: { color: color.surface, fontWeight: "600" },
-  empty: { color: color.muted, paddingVertical: spacing.sm },
-  error: {
-    backgroundColor: color.alertSoft,
-    borderRadius: 10,
-    color: color.alert,
-    padding: spacing.sm,
-  },
-  openChat: { color: color.primary, fontWeight: "600", marginTop: spacing.xs },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    safe: { flex: 1, backgroundColor: colors.canvas },
+    content: {
+      padding: spacing.xl,
+      paddingBottom: spacing.lg,
+      gap: 12,
+    },
+    headingRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+    },
+    title: { color: colors.ink, fontSize: 24, fontWeight: "700" },
+    refresh: { color: colors.primary, fontWeight: "600" },
+    loader: { marginTop: spacing.xs },
+    sectionTitle: {
+      color: colors.ink,
+      fontSize: 18,
+      fontWeight: "600",
+      marginTop: spacing.md,
+    },
+    card: {
+      backgroundColor: colors.surface,
+      borderColor: colors.line,
+      borderRadius: 12,
+      borderWidth: 1,
+      gap: 10,
+      padding: spacing.md,
+    },
+    topic: { color: colors.ink, fontSize: 17, fontWeight: "600" },
+    nickname: { color: colors.muted, fontSize: 15 },
+    button: {
+      alignItems: "center",
+      backgroundColor: colors.primary,
+      borderRadius: 10,
+      paddingHorizontal: spacing.sm,
+      paddingVertical: spacing.md,
+    },
+    disabledButton: { opacity: 0.6 },
+    buttonText: { color: colors.surface, fontWeight: "600" },
+    empty: { color: colors.muted, paddingVertical: spacing.sm },
+    error: {
+      backgroundColor: colors.alertSoft,
+      borderRadius: 10,
+      color: colors.alert,
+      padding: spacing.sm,
+    },
+    openChat: {
+      color: colors.primary,
+      fontWeight: "600",
+      marginTop: spacing.xs,
+    },
+  });
+}

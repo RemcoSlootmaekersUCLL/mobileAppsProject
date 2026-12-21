@@ -16,7 +16,8 @@ import { ChatHeader } from "@/components/chat/ChatHeader";
 import { ChatMessageList } from "@/components/chat/ChatMessageList";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import CrisisModal from "@/components/CrisisModal";
-import { color } from "@/theme/colors";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 export default function ChatScreen() {
   const params = useLocalSearchParams<{
@@ -32,6 +33,8 @@ export default function ChatScreen() {
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   const [guestToken, setGuestToken] = useState<string | null>(null);
   const [chatSnapshot, setChatSnapshot] = useState<ChatSnapshot | null>(null);
@@ -218,8 +221,9 @@ export default function ChatScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.canvas },
-  container: { flex: 1 },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    safe: { flex: 1, backgroundColor: colors.canvas },
+    container: { flex: 1 },
+  });
+}

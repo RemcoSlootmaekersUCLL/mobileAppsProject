@@ -6,8 +6,9 @@ import {
   type KeyboardTypeOptions,
 } from "react-native";
 import { Text } from "@/components/primitives/Text";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 interface InputFieldProps {
   label?: string;
@@ -40,10 +41,13 @@ export default function InputField({
   inputStyle,
   editable,
 }: InputFieldProps) {
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   return (
     <>
       {label && (
-        <Text size="sm" weight="medium" color={color.ink}>
+        <Text size="sm" weight="medium" color={colors.ink}>
           {label}
         </Text>
       )}
@@ -53,7 +57,7 @@ export default function InputField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={color.muted}
+        placeholderTextColor={colors.muted}
         keyboardType={keyboardType}
         autoCapitalize={autoCapitalize}
         autoCorrect={false}
@@ -68,16 +72,18 @@ export default function InputField({
   );
 }
 
-const styles = StyleSheet.create({
-  input: {
-    minHeight: 48,
-    borderWidth: 1,
-    borderColor: color.line,
-    borderRadius: 10,
-    backgroundColor: color.surface,
-    color: color.ink,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    fontSize: 16,
-  },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    input: {
+      minHeight: 48,
+      borderWidth: 1,
+      borderColor: colors.line,
+      borderRadius: 10,
+      backgroundColor: colors.surface,
+      color: colors.ink,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+      fontSize: 16,
+    },
+  });
+}

@@ -1,9 +1,8 @@
-import { router, Tabs } from "expo-router";
+import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "@/state/useAuthStore";
-import { Alert, Platform } from "react-native";
+import { Platform } from "react-native";
 import { useChatStore } from "@/state/useChatStore";
-import { color } from "@/theme/colors";
 import React, { useEffect, useState } from "react";
 import { supabase } from "@/services";
 import {
@@ -12,22 +11,21 @@ import {
   isEnrolledAsync,
 } from "expo-local-authentication";
 import BiometricUnlockScreen from "./BiometricUnlockScreen";
+import { useAppColors } from "@/hooks/useAppColors";
 
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const logout = useAuthStore((state) => state.logout);
   const role = useAuthStore((state) => state.user?.role);
   const connectedConversationId = useChatStore(
     (state) => state.connectedConversationId,
-  );
-  const setConnectedConversationId = useChatStore(
-    (state) => state.setConnectedConversationId,
   );
 
   const [biometricUnlocked, setBiometricUnlocked] = useState<boolean>(false);
   const [isUnlocking, setIsUnlocking] = useState<boolean>(false);
   const [biometricError, setBiometricError] = useState<string | null>(null);
   const requiresBiometricUnlock = Platform.OS === "android" && isAuthenticated;
+
+  const { colors } = useAppColors();
 
   useEffect(() => {
     const {
@@ -83,11 +81,11 @@ export default function AppLayout() {
       screenOptions={{
         headerShown: false,
         tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: color.primary,
-        tabBarInactiveTintColor: color.muted,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
-          backgroundColor: color.canvas,
-          borderTopColor: color.line,
+          backgroundColor: colors.canvas,
+          borderTopColor: colors.line,
         },
       }}
     >
@@ -144,41 +142,27 @@ export default function AppLayout() {
       <Tabs.Screen
         name="login"
         options={{
-          title: isAuthenticated ? "Log uit" : "Log in",
+          href: isAuthenticated ? null : undefined,
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={
-                isAuthenticated
-                  ? focused
-                    ? "log-out"
-                    : "log-out-outline"
-                  : focused
-                    ? "person-circle"
-                    : "person-circle-outline"
-              }
+              name={focused ? "person-circle" : "person-circle-outline"}
               size={size}
               color={color}
             />
           ),
         }}
-        listeners={{
-          tabPress: (event) => {
-            if (!isAuthenticated) return;
-
-            event.preventDefault();
-
-            const previousConversationId = connectedConversationId;
-            setConnectedConversationId(null);
-
-            void logout()
-              .then(() => {
-                router.replace("/");
-              })
-              .catch(() => {
-                setConnectedConversationId(previousConversationId);
-                Alert.alert("Uitloggen mislukt.", "Probeer opnieuw.");
-              });
-          },
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Profiel",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "person" : "person-outline"}
+              size={size}
+              color={color}
+            />
+          ),
         }}
       />
       <Tabs.Screen name="register" options={{ href: null }} />

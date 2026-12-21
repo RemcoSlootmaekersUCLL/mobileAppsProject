@@ -1,8 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 const PILLARS = [
   {
@@ -29,6 +30,8 @@ const PILLARS = [
 
 const FivePillars = () => {
   const [openPillars, setOpenPillars] = useState<string[]>([]);
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   const togglePillar = (title: string) => {
     setOpenPillars((curr) =>
@@ -70,7 +73,7 @@ const FivePillars = () => {
                   <Ionicons
                     name={isOpen ? "chevron-up" : "chevron-down"}
                     size={20}
-                    color={color.muted}
+                    color={colors.muted}
                   />
                 </View>
 
@@ -84,55 +87,56 @@ const FivePillars = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  title: { fontSize: 22, color: color.ink },
-  intro: {
-    fontSize: 15,
-    lineHeight: spacing.md,
-    color: color.muted,
-    marginTop: spacing.xs,
-  },
-  list: { marginTop: spacing.sm },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    title: { fontSize: 22, color: colors.ink },
+    intro: {
+      fontSize: 15,
+      lineHeight: spacing.md,
+      color: colors.muted,
+      marginTop: spacing.xs,
+    },
+    list: { marginTop: spacing.sm },
 
-  row: { flexDirection: "row" },
-  rail: { alignItems: "center", width: 36 },
-  number: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: color.muted,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: spacing.md,
-  },
-  numberText: { fontSize: 14, fontWeight: "600", color: color.muted },
-  line: {
-    flex: 1,
-    width: 1.5,
-    backgroundColor: color.line,
-    marginTop: spacing.xs,
-  },
+    row: { flexDirection: "row" },
+    rail: { alignItems: "center", width: 36 },
+    number: {
+      width: 28,
+      height: 28,
+      borderRadius: 14,
+      borderWidth: 1.5,
+      borderColor: colors.muted,
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: spacing.md,
+    },
+    numberText: { fontSize: 14, fontWeight: "600", color: colors.muted },
+    line: {
+      flex: 1,
+      width: 1.5,
+      backgroundColor: colors.line,
+      marginTop: spacing.xs,
+    },
 
-  body: {
-    flex: 1,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.sm,
-    paddingLeft: spacing.sm,
-  },
-  pillarTitle: { fontSize: 16, fontWeight: "600", color: color.ink },
-  pillarText: {
-    fontSize: 15,
-    lineHeight: spacing.lg,
-    color: color.muted,
-    marginTop: spacing.xs,
-  },
-  pillarHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-  },
-});
-
+    body: {
+      flex: 1,
+      paddingTop: spacing.md,
+      paddingBottom: spacing.sm,
+      paddingLeft: spacing.sm,
+    },
+    pillarTitle: { fontSize: 16, fontWeight: "600", color: colors.ink },
+    pillarText: {
+      fontSize: 15,
+      lineHeight: spacing.lg,
+      color: colors.muted,
+      marginTop: spacing.xs,
+    },
+    pillarHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 12,
+    },
+  });
+}
 export default FivePillars;

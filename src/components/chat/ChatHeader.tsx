@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { StyledButton } from "../StyledButton";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 interface ChatHeaderProps {
   isPsychologist: boolean;
@@ -16,6 +17,9 @@ export function ChatHeader({
   onOpenCrisis,
   participantName,
 }: ChatHeaderProps) {
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.header}>
       <View style={styles.topRow}>
@@ -26,8 +30,8 @@ export function ChatHeader({
         <StyledButton
           label="Crisishulp"
           onPress={onOpenCrisis}
-          backgroundColor={color.crisisSoft}
-          textColor={color.crisis}
+          backgroundColor={colors.crisisSoft}
+          textColor={colors.crisis}
           accessibilityLabel="Open crisishulp"
         />
       </View>
@@ -45,19 +49,21 @@ export function ChatHeader({
   );
 }
 
-const styles = StyleSheet.create({
-  header: {
-    padding: spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: color.line,
-  },
-  topRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: spacing.sm,
-  },
-  back: { color: color.ink, marginBottom: spacing.sm },
-  title: { color: color.ink, fontSize: 22, fontWeight: "600" },
-  subtitle: { color: color.muted, marginTop: spacing.xs },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    header: {
+      padding: spacing.md,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.line,
+    },
+    topRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginBottom: spacing.sm,
+    },
+    back: { color: colors.ink, marginBottom: spacing.sm },
+    title: { color: colors.ink, fontSize: 22, fontWeight: "600" },
+    subtitle: { color: colors.muted, marginTop: spacing.xs },
+  });
+}
