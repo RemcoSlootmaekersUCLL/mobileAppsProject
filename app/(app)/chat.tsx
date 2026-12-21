@@ -31,6 +31,9 @@ export default function ChatScreen() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const hadAuthenticatedSession = useRef(isAuthenticated);
   const isPsychologist = useRef(role === "psychologist").current;
+  const activeConversationId = useChatStore(
+    (state) => state.activeConversationId,
+  );
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
@@ -64,6 +67,11 @@ export default function ChatScreen() {
         return;
       }
 
+      if (activeConversationId !== conversationId) {
+        setLoading(false);
+        return;
+      }
+
       try {
         const token = await loadGuestToken(conversationId);
         if (!token) throw new Error("Guest token not found.");
@@ -81,7 +89,7 @@ export default function ChatScreen() {
     return () => {
       cancelled = true;
     };
-  }, [conversationId, isPsychologist]);
+  }, [conversationId, isPsychologist, activeConversationId]);
 
   useEffect(() => {
     if (!conversationId) {
@@ -153,6 +161,7 @@ export default function ChatScreen() {
     if (
       !body ||
       !conversationId ||
+      activeConversationId !== conversationId ||
       !currentSnapshot ||
       (!isPsychologist && !guestToken) ||
       sending
@@ -196,7 +205,9 @@ export default function ChatScreen() {
     snapshotConversationId === conversationId ? chatSnapshot : null;
 
   const canSend =
-    Boolean(currentSnapshot) && (isPsychologist || Boolean(guestToken));
+    activeConversationId === conversationId &&
+    Boolean(currentSnapshot) &&
+    (isPsychologist || Boolean(guestToken));
 
   const visibleMessages = currentSnapshot?.messages ?? [];
 

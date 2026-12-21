@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -10,6 +10,7 @@ import LoginForm from "@/components/login/LoginForm";
 import { spacing } from "@/theme/spacing";
 import { useAppColors } from "@/hooks/useAppColors";
 import { AppColors } from "@/theme/colors";
+import { useChatStore } from "@/state/useChatStore";
 
 const initialForm: LoginRequest = {
   email: "",
@@ -33,6 +34,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login(credentials.email, credentials.password);
+      useChatStore.getState().resetConversation();
       router.replace("/");
     } finally {
       setSubmitting(false);
