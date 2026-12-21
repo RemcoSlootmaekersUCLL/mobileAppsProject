@@ -53,3 +53,7 @@ wachtwoord: Edh1H10j9'yt
 
 Wanneer je inlogt als psycholoog of admin, wordt er gevraagd je identiteit te verifiёren. Als je de app volledig sluit en weer opent, zal de app je opnieuw vragen om je identiteit te bevestigen.  
 Dit werd toegevoegd omwille van het feit dat er met best gevoelige data gewerkt wordt, zoals het behandelen van psychologen hun status, of het chatten met mensen die zich in een mentaal zwakkere positie bevinden.
+
+## Native Feature: System color scheme
+
+In het profiel is er een weergave-instelling. Deze kun je op "Licht" of "Donker" zetten voor de respectievelijke weergavekleuren. Er is ook een optie "Systeem" die de weergavekleuren van je apparaat volgen.
