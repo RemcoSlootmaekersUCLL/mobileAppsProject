@@ -92,7 +92,7 @@ export default function AppLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: "Start",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? "home" : "home-outline"}
@@ -142,6 +142,7 @@ export default function AppLayout() {
       <Tabs.Screen
         name="login"
         options={{
+          title: "Login",
           href: isAuthenticated ? null : undefined,
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
@@ -155,10 +156,10 @@ export default function AppLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: "Profiel",
+          title: "Instellingen",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? "person" : "person-outline"}
+              name={focused ? "settings" : "settings-outline"}
               size={size}
               color={color}
             />
