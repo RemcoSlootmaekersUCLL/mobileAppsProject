@@ -29,10 +29,15 @@ export default function ChatScreen() {
 
   const role = useAuthStore((state) => state.user?.role);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const hadAuthenticatedSession = useRef(isAuthenticated);
   const isPsychologist = useRef(role === "psychologist").current;
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
+  if (isAuthenticated) {
+    hadAuthenticatedSession.current = true;
+  }
+
   const { colors } = useAppColors();
   const styles = createStyles(colors);
 
@@ -85,7 +90,12 @@ export default function ChatScreen() {
       return;
     }
 
-    if (isPsychologist && !isAuthenticated) return;
+    if (
+      (isPsychologist || hadAuthenticatedSession.current) &&
+      !isAuthenticated
+    ) {
+      return;
+    }
     if (!isPsychologist && !guestToken) return;
 
     setLoading(true);
