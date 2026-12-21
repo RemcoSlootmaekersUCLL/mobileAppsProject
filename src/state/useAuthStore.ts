@@ -1,6 +1,11 @@
 import { create } from "zustand";
-import { login as loginService, logout as logoutService } from "../services";
+import {
+  login as loginService,
+  logout as logoutService,
+  mapSupabaseUser,
+} from "../services";
 import type { User } from "../types/User";
+import { AuthSession as Session } from "@supabase/supabase-js";
 
 interface AuthState {
   user: User | null;
@@ -8,6 +13,7 @@ interface AuthState {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  restoreSession: (session: Session | null) => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -34,5 +40,16 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ isAuthenticated: true });
       throw error;
     }
+  },
+  restoreSession: (session) => {
+    const user = session
+      ? mapSupabaseUser(session.user, session.access_token)
+      : null;
+
+    set({
+      user,
+      isAuthenticated: user !== null,
+      isLoading: false,
+    });
   },
 }));

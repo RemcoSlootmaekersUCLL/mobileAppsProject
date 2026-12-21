@@ -4,6 +4,8 @@ import { useAuthStore } from "@/state/useAuthStore";
 import { Alert } from "react-native";
 import { useChatStore } from "@/state/useChatStore";
 import { color } from "@/theme/colors";
+import { useEffect } from "react";
+import { supabase } from "@/services";
 
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -15,6 +17,16 @@ export default function AppLayout() {
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
+
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      useAuthStore.getState().restoreSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   return (
     <Tabs
