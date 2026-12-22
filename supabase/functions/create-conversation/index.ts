@@ -70,16 +70,17 @@ async function hashToken(token: string) {
   ).join("");
 }
 
-const topics = new Set([
-  "Stress",
-  "Angst",
-  "Eenzaamheid",
-  "Schooldruk",
-  "Slaap",
-  "Relaties",
-  "Je niet in je vel voelen",
-  "Overig",
-]);
+async function topicExistsAndIsActive(topic: string): Promise<boolean> {
+  const { data, error } = await supabase
+  .from("conversation_topics")
+  .select("label")
+  .eq("label", topic)
+  .eq("active", true)
+  .maybeSingle();
+
+if (error) throw error;
+  return data !== null;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -97,7 +98,9 @@ Deno.serve(async (req) => {
   if (!nickname || nickname.length > 50) {
     return json({ error: "Invalid nickname." }, 400);
   }
-  if (!topics.has(topic)) return json({ error: "Invalid topic." }, 400);
+  if (!(await topicExistsAndIsActive(topic))) {
+    return json({ error: "Invalid topic." }, 400);
+  }
 
   try {
     const guestToken = createGuestToken();
