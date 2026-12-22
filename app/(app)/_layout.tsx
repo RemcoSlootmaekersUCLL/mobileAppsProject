@@ -12,6 +12,8 @@ import {
 } from "expo-local-authentication";
 import BiometricUnlockScreen from "./BiometricUnlockScreen";
 import { useAppColors } from "@/hooks/useAppColors";
+import { useFonts } from "expo-font";
+import { StatusBar } from "expo-status-bar";
 
 export default function AppLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -25,7 +27,9 @@ export default function AppLayout() {
   const [biometricError, setBiometricError] = useState<string | null>(null);
   const requiresBiometricUnlock = Platform.OS === "android" && isAuthenticated;
 
+  const { mode } = useAppColors();
   const { colors } = useAppColors();
+  const [fontsLoaded, fontError] = useFonts(Ionicons.font);
 
   useEffect(() => {
     const {
@@ -36,6 +40,9 @@ export default function AppLayout() {
 
     return () => subscription.unsubscribe();
   }, []);
+
+  if (fontError) throw fontError;
+  if (!fontsLoaded) return null;
 
   async function unlockWithBiometrics() {
     setIsUnlocking(false);
@@ -77,109 +84,115 @@ export default function AppLayout() {
   }
 
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: {
-          backgroundColor: colors.canvas,
-          borderTopColor: colors.line,
-        },
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "Start",
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? "home" : "home-outline"}
-              size={size}
-              color={color}
-            />
-          ),
-        }}
+    <>
+      <StatusBar
+        style={mode === "dark" ? "light" : "dark"}
+        backgroundColor={colors.canvas}
       />
-      <Tabs.Screen
-        name="about"
-        options={{
-          title: "Over ons",
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={
-                focused ? "information-circle" : "information-circle-outline"
-              }
-              size={size}
-              color={color}
-            />
-          ),
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          tabBarHideOnKeyboard: true,
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.muted,
+          tabBarStyle: {
+            backgroundColor: colors.canvas,
+            borderTopColor: colors.surface,
+          },
         }}
-      />
-      {role === "admin" ? (
+      >
         <Tabs.Screen
-          name="psychologistApplications"
+          name="index"
           options={{
-            title: "Aanmeldingen",
+            title: "Start",
             tabBarIcon: ({ color, size, focused }) => (
               <Ionicons
-                name={focused ? "person-add" : "person-add-outline"}
+                name={focused ? "home" : "home-outline"}
                 size={size}
                 color={color}
               />
             ),
           }}
         />
-      ) : (
         <Tabs.Screen
-          name="psychologistApplications"
+          name="about"
           options={{
+            title: "Over ons",
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons
+                name={
+                  focused ? "information-circle" : "information-circle-outline"
+                }
+                size={size}
+                color={color}
+              />
+            ),
+          }}
+        />
+        {role === "admin" ? (
+          <Tabs.Screen
+            name="psychologistApplications"
+            options={{
+              title: "Aanmeldingen",
+              tabBarIcon: ({ color, size, focused }) => (
+                <Ionicons
+                  name={focused ? "person-add" : "person-add-outline"}
+                  size={size}
+                  color={color}
+                />
+              ),
+            }}
+          />
+        ) : (
+          <Tabs.Screen
+            name="psychologistApplications"
+            options={{
+              href: null,
+            }}
+          />
+        )}
+        <Tabs.Screen
+          name="login"
+          options={{
+            title: "Login",
             href: null,
           }}
         />
-      )}
-      <Tabs.Screen
-        name="login"
-        options={{
-          title: "Login",
-          href: null,
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: "Instellingen",
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? "settings" : "settings-outline"}
-              size={size}
-              color={color}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen name="register" options={{ href: null }} />
-      <Tabs.Screen
-        name="chat"
-        options={{
-          href: activeConversationId
-            ? {
-                pathname: "/chat",
-                params: { conversationId: activeConversationId },
-              }
-            : null,
-          title: "Chat",
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? "chatbubbles" : "chatbubbles-outline"}
-              size={size}
-              color={color}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen name="BiometricUnlockScreen" options={{ href: null }} />
-    </Tabs>
+        <Tabs.Screen
+          name="settings"
+          options={{
+            title: "Instellingen",
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons
+                name={focused ? "settings" : "settings-outline"}
+                size={size}
+                color={color}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen name="register" options={{ href: null }} />
+        <Tabs.Screen
+          name="chat"
+          options={{
+            href: activeConversationId
+              ? {
+                  pathname: "/chat",
+                  params: { conversationId: activeConversationId },
+                }
+              : null,
+            title: "Chat",
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons
+                name={focused ? "chatbubbles" : "chatbubbles-outline"}
+                size={size}
+                color={color}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen name="BiometricUnlockScreen" options={{ href: null }} />
+      </Tabs>
+    </>
   );
 }

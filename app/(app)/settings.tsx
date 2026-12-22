@@ -87,7 +87,7 @@ export default function SettingsPage() {
             label="Inloggen"
             onPress={() => router.replace("/login")}
             backgroundColor={colors.primary}
-            textColor={colors.ink}
+            textColor={colors.surface}
           />
         )}
       </ScrollView>
