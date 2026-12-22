@@ -1,5 +1,9 @@
 import { useOnline } from "@/hooks/useOnline";
-import { createGuestConversation, saveGuestAccess } from "@/services";
+import {
+  createGuestConversation,
+  getTopics,
+  saveGuestAccess,
+} from "@/services";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { ScrollView, View, Text, StyleSheet } from "react-native";
@@ -37,17 +41,6 @@ const ANIMALS = [
   "Konijn",
 ];
 
-const TOPICS = [
-  "Stress",
-  "Angst",
-  "Eenzaamheid",
-  "Schooldruk",
-  "Slaap",
-  "Relaties",
-  "Je niet in je vel voelen",
-  "Overig",
-];
-
 interface Props {
   psychologistsOnline?: number;
 }
@@ -62,11 +55,18 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [starting, setStarting] = useState<boolean>(false);
   const [startError, setStartError] = useState<string | null>(null);
+  const [topics, setTopics] = useState<string[]>([]);
   const { colors } = useAppColors();
   const styles = createStyles(colors);
 
   useEffect(() => {
     setNickname(makeNickname());
+
+    getTopics()
+      .then(setTopics)
+      .catch((err) => {
+        console.log("Failed to load topics:", err);
+      });
   }, []);
 
   const online = useOnline();
@@ -125,7 +125,7 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
         />
         <View style={{ marginTop: spacing.md }}>
           <TopicSelector
-            topics={TOPICS}
+            topics={topics}
             selected={selectedTopic}
             onChange={setSelectedTopic}
           />

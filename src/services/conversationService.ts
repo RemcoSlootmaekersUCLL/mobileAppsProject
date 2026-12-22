@@ -115,3 +115,10 @@ export async function sendPsychologistMessage(
 
   if (error) throw error;
 }
+
+export async function getTopics(): Promise<string[]> {
+  const { data, error } = await supabase.functions.invoke("get-topics");
+
+  if (error) throw error;
+  return data.topics;
+}
