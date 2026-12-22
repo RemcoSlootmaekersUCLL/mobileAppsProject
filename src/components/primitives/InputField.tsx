@@ -1,6 +1,7 @@
 import { TextInput, View, StyleSheet } from "react-native";
 import { Text } from "./Text";
-import { color } from "@/theme/colors";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 interface InputFieldProps {
   label: string;
@@ -21,6 +22,9 @@ export function InputField({
   error,
   testID,
 }: InputFieldProps) {
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container}>
       <Text size="sm" weight="medium">
@@ -36,7 +40,7 @@ export function InputField({
         autoCapitalize="none"
       />
       {error !== undefined && (
-        <Text size="sm" color={color.alert}>
+        <Text size="sm" color={colors.alert}>
           {error}
         </Text>
       )}
@@ -44,8 +48,10 @@ export function InputField({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {},
-  input: {},
-  inputError: {},
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    container: {},
+    input: {},
+    inputError: {},
+  });
+}

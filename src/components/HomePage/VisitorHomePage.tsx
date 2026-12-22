@@ -10,8 +10,10 @@ import { StyledButton } from "../StyledButton";
 import ExtraHomeInfo from "./ExtraHomeInfo";
 import CrisisModal from "../CrisisModal";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
+import { useChatStore } from "@/state/useChatStore";
 
 const ADJECTIVES = [
   "Stille",
@@ -60,6 +62,8 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [starting, setStarting] = useState<boolean>(false);
   const [startError, setStartError] = useState<string | null>(null);
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   useEffect(() => {
     setNickname(makeNickname());
@@ -78,24 +82,23 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
     setStarting(true);
     setStartError(null);
 
-    let stage = "create-conversation";
-
     try {
       const conversation = await createGuestConversation({
         nickname,
         topic: selectedTopic,
       });
 
-      stage = "save-guest-access";
       await saveGuestAccess(conversation);
 
-      stage = "navigate-to-chat";
+      useChatStore
+        .getState()
+        .setActiveConversationId(conversation.conversationId);
+
       router.push({
         pathname: "/chat",
         params: { conversationId: conversation.conversationId },
       });
     } catch (error) {
-      console.error(`Conversation startup failed at ${stage}`, error);
       setStartError(
         "Het gesprek kon niet gestart worden. Probeer het opnieuw.",
       );
@@ -138,8 +141,8 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
           label={online === false ? "Je bent offline" : "Start een gesprek"}
           disabled={online != true}
           onPress={startConversation}
-          backgroundColor={color.primary}
-          textColor={color.surface}
+          backgroundColor={colors.primary}
+          textColor={colors.surface}
         />
         <Text style={styles.availability}>{availability}</Text>
 
@@ -149,8 +152,8 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
       <View style={styles.crisisBar}>
         <StyledButton
           label="Ik heb dringend hulp nodig"
-          backgroundColor={color.crisisSoft}
-          textColor={color.crisis}
+          backgroundColor={colors.crisisSoft}
+          textColor={colors.crisis}
           onPress={() => setCrisisOpen(true)}
         />
       </View>
@@ -159,40 +162,43 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.canvas },
-  content: {
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.lg,
-  },
-  pressed: { opacity: 0.75 },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    safe: { flex: 1, backgroundColor: colors.canvas },
+    content: {
+      paddingHorizontal: spacing.lg,
+      paddingTop: spacing.md,
+      paddingBottom: spacing.lg,
+    },
+    pressed: { opacity: 0.75 },
 
-  cta: {
-    backgroundColor: color.canvas,
-    borderRadius: 14,
-    paddingVertical: spacing.md,
-    alignItems: "center",
-    marginTop: spacing.md,
-  },
-  ctaText: { color: color.surface, fontSize: 17, fontWeight: "600" },
-  availability: {
-    fontSize: 14,
-    color: color.ink,
-    textAlign: "center",
-    marginTop: spacing.sm,
-  },
+    cta: {
+      backgroundColor: colors.canvas,
+      borderRadius: 14,
+      paddingVertical: spacing.md,
+      alignItems: "center",
+      marginTop: spacing.md,
+    },
+    ctaText: { color: colors.surface, fontSize: 17, fontWeight: "600" },
+    availability: {
+      fontSize: 14,
+      color: colors.ink,
+      textAlign: "center",
+      marginTop: spacing.sm,
+    },
 
-  crisisBar: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    backgroundColor: color.canvas,
-    borderTopWidth: 1,
-    borderTopColor: color.line,
-  },
-  error: {
-    backgroundColor: color.alertSoft,
-    borderRadius: 10,
-    padding: spacing.md,
-  },
-});
+    crisisBar: {
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.md,
+      backgroundColor: colors.canvas,
+      borderTopWidth: 1,
+      borderTopColor: colors.line,
+    },
+    error: {
+      backgroundColor: colors.alertSoft,
+      borderRadius: 10,
+      padding: spacing.md,
+      color: colors.alert,
+    },
+  });
+}

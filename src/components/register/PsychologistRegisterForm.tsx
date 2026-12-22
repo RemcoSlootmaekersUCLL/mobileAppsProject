@@ -4,8 +4,9 @@ import { StyledButton } from "@/components/StyledButton";
 import InputField from "@/components/InputField";
 import type { PsychologistRegistration } from "@/types/PsychologistRegistration";
 import { useState } from "react";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 interface Props {
   form: PsychologistRegistration;
@@ -25,6 +26,8 @@ export default function PsychologistRegistrationForm({
   onSubmit,
 }: Props) {
   const [error, setError] = useState<string | null>(null);
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   async function handleSubmit() {
     setError(null);
@@ -77,7 +80,7 @@ export default function PsychologistRegistrationForm({
   return (
     <>
       <View style={styles.formCard}>
-        <Text size="lg" weight="bold" color={color.ink}>
+        <Text size="lg" weight="bold" color={colors.ink}>
           Gegevens
         </Text>
 
@@ -133,7 +136,7 @@ export default function PsychologistRegistrationForm({
 
       {error ? (
         <View accessibilityRole="alert" style={styles.error}>
-          <Text size="sm" color={color.alert}>
+          <Text size="sm" color={colors.alert}>
             {error}
           </Text>
         </View>
@@ -143,26 +146,29 @@ export default function PsychologistRegistrationForm({
         label="Aanvraag indienen"
         onPress={handleSubmit}
         isLoading={submitting}
-        backgroundColor={color.primary}
-        textColor={color.surface}
+        backgroundColor={colors.primary}
+        textColor={colors.surface}
         testID="registration-submit"
       />
     </>
   );
 }
 
-const styles = StyleSheet.create({
-  formCard: {
-    backgroundColor: color.surface,
-    borderColor: color.line,
-    borderWidth: 1,
-    borderRadius: 16,
-    padding: spacing.md,
-    gap: 12,
-  },
-  error: {
-    borderRadius: 10,
-    backgroundColor: color.alertSoft,
-    padding: spacing.md,
-  },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    formCard: {
+      backgroundColor: colors.surface,
+      borderColor: colors.line,
+      borderWidth: 1,
+      borderRadius: 16,
+      padding: spacing.md,
+      gap: 12,
+    },
+    error: {
+      borderRadius: 10,
+      backgroundColor: colors.alertSoft,
+      padding: spacing.md,
+      color: colors.alert,
+    },
+  });
+}

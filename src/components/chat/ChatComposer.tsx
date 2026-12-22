@@ -2,8 +2,9 @@ import { StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import InputField from "@/components/InputField";
 import { StyledButton } from "@/components/StyledButton";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 interface ChatComposerProps {
   draft: string;
@@ -20,6 +21,9 @@ export function ChatComposer({
   sending,
   canSend,
 }: ChatComposerProps) {
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.composer}>
       <InputField
@@ -33,9 +37,9 @@ export function ChatComposer({
         inputStyle={styles.input}
       />
       <StyledButton
-        label={<Ionicons name="send" size={15} color={color.surface} />}
+        label={<Ionicons name="send" size={15} color={colors.surface} />}
         onPress={onSend}
-        backgroundColor={color.primary}
+        backgroundColor={colors.primary}
         isLoading={sending}
         disabled={!draft.trim() || !canSend}
         accessibilityLabel="Verstuur bericht"
@@ -44,17 +48,19 @@ export function ChatComposer({
   );
 }
 
-const styles = StyleSheet.create({
-  composer: {
-    flexDirection: "row",
-    alignItems: "flex-end",
-    gap: 8,
-    padding: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: color.line,
-  },
-  input: {
-    flex: 1,
-    maxHeight: 120,
-  },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    composer: {
+      flexDirection: "row",
+      alignItems: "flex-end",
+      gap: 8,
+      padding: spacing.md,
+      borderTopWidth: 1,
+      borderTopColor: colors.line,
+    },
+    input: {
+      flex: 1,
+      maxHeight: 120,
+    },
+  });
+}

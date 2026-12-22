@@ -3,8 +3,9 @@ import { StyledButton } from "@/components/StyledButton";
 import { Text } from "@/components/primitives/Text";
 import type { ApplicationDecision, PsychologistApplication } from "@/types";
 import ApplicationCard from "./ApplicationCard";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 interface Props {
   applications: PsychologistApplication[];
@@ -26,33 +27,36 @@ export default function ApplicationOverview({
   onRefresh,
   onReview,
 }: Props) {
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   return (
     <ScrollView
       style={styles.scroll}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-      <Text size="xl" weight="bold" color={color.ink}>
+      <Text size="xl" weight="bold" color={colors.ink}>
         Nieuwe psycholoogaanvragen
       </Text>
-      <Text size="md" color={color.muted}>
+      <Text size="md" color={colors.muted}>
         Controleer de registratiegegevens en keur elke aanvraag goed of af.
       </Text>
 
       {error ? (
         <View accessibilityRole="alert" style={styles.error}>
-          <Text size="sm" color={color.alert}>
+          <Text size="sm" color={colors.alert}>
             {error}
           </Text>
         </View>
       ) : null}
 
       {loading ? (
-        <Text size="md" color={color.muted}>
+        <Text size="md" color={colors.muted}>
           Aanvragen laden…
         </Text>
       ) : applications.length === 0 && !error ? (
-        <Text size="md" color={color.muted}>
+        <Text size="md" color={colors.muted}>
           Er zijn geen aanvragen die nog beoordeeld moeten worden.
         </Text>
       ) : (
@@ -76,27 +80,30 @@ export default function ApplicationOverview({
           label="Vernieuwen"
           variant="secondary"
           onPress={onRefresh}
-          backgroundColor={color.primary}
-          textColor={color.surface}
+          backgroundColor={colors.primary}
+          textColor={colors.surface}
         />
       ) : null}
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  scroll: {
-    flex: 1,
-  },
-  content: {
-    padding: spacing.lg,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.lg,
-    gap: 16,
-  },
-  error: {
-    backgroundColor: color.alertSoft,
-    borderRadius: 10,
-    padding: spacing.md,
-  },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    scroll: {
+      flex: 1,
+    },
+    content: {
+      padding: spacing.lg,
+      paddingTop: spacing.md,
+      paddingBottom: spacing.lg,
+      gap: 16,
+    },
+    error: {
+      backgroundColor: colors.alertSoft,
+      borderRadius: 10,
+      padding: spacing.md,
+      color: colors.alert,
+    },
+  });
+}

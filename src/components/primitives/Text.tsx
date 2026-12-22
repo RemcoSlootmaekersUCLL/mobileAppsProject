@@ -1,4 +1,5 @@
-import { color } from "@/theme/colors";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 import { Text as RNText, StyleSheet } from "react-native";
 
 interface TextProps {
@@ -18,14 +19,18 @@ export function Text({
   align = "left",
   numberOfLines,
 }: TextProps) {
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   return (
     <RNText
       style={[
-        styles.base,
         styles[size],
         styles[weight],
-        { textAlign: align },
-        color !== undefined && { color },
+        {
+          textAlign: align,
+          color: color ?? colors.ink,
+        },
       ]}
       numberOfLines={numberOfLines}
     >
@@ -34,15 +39,14 @@ export function Text({
   );
 }
 
-const styles = StyleSheet.create({
-  base: {
-    color: color.ink,
-  },
-  sm: { fontSize: 12, lineHeight: 16 },
-  md: { fontSize: 14, lineHeight: 20 },
-  lg: { fontSize: 16, lineHeight: 24 },
-  xl: { fontSize: 20, lineHeight: 28 },
-  normal: { fontWeight: "400" },
-  medium: { fontWeight: "500" },
-  bold: { fontWeight: "700" },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    sm: { fontSize: 12, lineHeight: 16 },
+    md: { fontSize: 14, lineHeight: 20 },
+    lg: { fontSize: 16, lineHeight: 24 },
+    xl: { fontSize: 20, lineHeight: 28 },
+    normal: { fontWeight: "400" },
+    medium: { fontWeight: "500" },
+    bold: { fontWeight: "700" },
+  });
+}

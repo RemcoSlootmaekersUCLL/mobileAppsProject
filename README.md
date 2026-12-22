@@ -4,7 +4,7 @@
 
 ### De Probleemstelling
 
-De eerste stap zetten naar psychologische hulp is vaak moeilijk. Er zit een hoge drempel aan verbonden voor velen. Dit kan zijn omdat je je niet snel op je gemak voelt bij een persoon die je niet kent of waarvan je denkt: "Die doet zijn/haar job ook maar gewoon".\
+De eerste stap zetten naar psychologische hulp is vaak moeilijk. Er zit een hoge drempel aan verbonden voor velen. Dit kan zijn omdat je je niet snel op je gemak voelt bij een persoon die je niet kent of waarvan je denkt: "Die doet zijn/haar job ook maar gewoon".  
 Een andere reden kan ook zijn dat je niet goed aan jezelf kan toegeven dat je het wil of nodig hebt. Als er iets in je zegt dat je het misschien moet doen, doe het. Het kan nooit kwaad om eens een gesprek te hebben met een psycholoog.
 
 Naar de psycholoog gaan is een sterkte, geen teken van zwakte.
@@ -38,6 +38,22 @@ Iedereen in Vlaanderen, maar vooral op jongeren gemikt.
 
 ## Competitors
 
-BloomUp - Alleen wordt dit meer gebruikt door werkgevers en scholen.\
-OpenUp - Begint in België op te komen. Heeft nu ook Belgische investeerders. Account nodig, dus niet anoniem.\
+BloomUp - Alleen wordt dit meer gebruikt door werkgevers en scholen.  
+OpenUp - Begint in België op te komen. Heeft nu ook Belgische investeerders. Account nodig, dus niet anoniem.  
 Awel - Kan anoniem als je dit wil, maar een forum is toch nog anders dan een 1-op-1 gesprek.
+
+## Lector login:
+
+```
+email: niels.jacobs@ucll.be
+wachtwoord: Edh1H10j9'yt
+```
+
+## Native Feature: Biometric verification
+
+Wanneer je inlogt als psycholoog of admin, wordt er gevraagd je identiteit te verifiёren. Als je de app volledig sluit en weer opent, zal de app je opnieuw vragen om je identiteit te bevestigen.  
+Dit werd toegevoegd omwille van het feit dat er met best gevoelige data gewerkt wordt, zoals het behandelen van psychologen hun status, of het chatten met mensen die zich in een mentaal zwakkere positie bevinden.
+
+## Native Feature: System color scheme
+
+In het profiel is er een weergave-instelling. Deze kun je op "Licht" of "Donker" zetten voor de respectievelijke weergavekleuren. Er is ook een optie "Systeem" die de weergavekleuren van je apparaat volgen.

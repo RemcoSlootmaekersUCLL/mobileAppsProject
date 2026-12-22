@@ -2,8 +2,9 @@ import { Pressable, StyleSheet } from "react-native";
 import { Spinner } from "./primitives/Spinner";
 import { Text } from "./primitives/Text";
 import { ReactNode } from "react";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 interface StyledButtonProps {
   label: ReactNode;
@@ -29,6 +30,8 @@ export function StyledButton({
   accessibilityLabel,
 }: StyledButtonProps) {
   const isDisabled = disabled || isLoading;
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   return (
     <Pressable
@@ -59,16 +62,18 @@ export function StyledButton({
   );
 }
 
-const styles = StyleSheet.create({
-  base: {
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.md,
-    borderRadius: 14,
-  },
-  primary: {},
-  secondary: {},
-  pressed: { opacity: 0.85 },
-  disabled: { backgroundColor: color.disabled },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    base: {
+      alignItems: "center",
+      justifyContent: "center",
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.md,
+      borderRadius: 14,
+    },
+    primary: {},
+    secondary: {},
+    pressed: { opacity: 0.85 },
+    disabled: { backgroundColor: colors.disabled },
+  });
+}

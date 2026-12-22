@@ -16,7 +16,8 @@ import { ChatHeader } from "@/components/chat/ChatHeader";
 import { ChatMessageList } from "@/components/chat/ChatMessageList";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import CrisisModal from "@/components/CrisisModal";
-import { color } from "@/theme/colors";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 
 export default function ChatScreen() {
   const params = useLocalSearchParams<{
@@ -28,10 +29,20 @@ export default function ChatScreen() {
 
   const role = useAuthStore((state) => state.user?.role);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const hadAuthenticatedSession = useRef(isAuthenticated);
   const isPsychologist = useRef(role === "psychologist").current;
+  const activeConversationId = useChatStore(
+    (state) => state.activeConversationId,
+  );
   const setConnectedConversationId = useChatStore(
     (state) => state.setConnectedConversationId,
   );
+  if (isAuthenticated) {
+    hadAuthenticatedSession.current = true;
+  }
+
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
 
   const [guestToken, setGuestToken] = useState<string | null>(null);
   const [chatSnapshot, setChatSnapshot] = useState<ChatSnapshot | null>(null);
@@ -56,6 +67,11 @@ export default function ChatScreen() {
         return;
       }
 
+      if (activeConversationId !== conversationId) {
+        setLoading(false);
+        return;
+      }
+
       try {
         const token = await loadGuestToken(conversationId);
         if (!token) throw new Error("Guest token not found.");
@@ -73,7 +89,7 @@ export default function ChatScreen() {
     return () => {
       cancelled = true;
     };
-  }, [conversationId, isPsychologist]);
+  }, [conversationId, isPsychologist, activeConversationId]);
 
   useEffect(() => {
     if (!conversationId) {
@@ -82,7 +98,12 @@ export default function ChatScreen() {
       return;
     }
 
-    if (isPsychologist && !isAuthenticated) return;
+    if (
+      (isPsychologist || hadAuthenticatedSession.current) &&
+      !isAuthenticated
+    ) {
+      return;
+    }
     if (!isPsychologist && !guestToken) return;
 
     setLoading(true);
@@ -140,6 +161,7 @@ export default function ChatScreen() {
     if (
       !body ||
       !conversationId ||
+      activeConversationId !== conversationId ||
       !currentSnapshot ||
       (!isPsychologist && !guestToken) ||
       sending
@@ -183,7 +205,9 @@ export default function ChatScreen() {
     snapshotConversationId === conversationId ? chatSnapshot : null;
 
   const canSend =
-    Boolean(currentSnapshot) && (isPsychologist || Boolean(guestToken));
+    activeConversationId === conversationId &&
+    Boolean(currentSnapshot) &&
+    (isPsychologist || Boolean(guestToken));
 
   const visibleMessages = currentSnapshot?.messages ?? [];
 
@@ -218,8 +242,9 @@ export default function ChatScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: color.canvas },
-  container: { flex: 1 },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    safe: { flex: 1, backgroundColor: colors.canvas },
+    container: { flex: 1 },
+  });
+}

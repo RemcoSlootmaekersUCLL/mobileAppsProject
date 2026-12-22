@@ -1,5 +1,6 @@
 import { Text } from "@/components/primitives";
-import { color } from "@/theme/colors";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
 import { View, Pressable, StyleSheet } from "react-native";
 
@@ -10,6 +11,9 @@ type Props = {
 };
 
 const TopicSelector = ({ topics, selected, onChange }: Props) => {
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   return (
     <>
       <Text size="lg">Wat zit je mee?</Text>
@@ -28,7 +32,7 @@ const TopicSelector = ({ topics, selected, onChange }: Props) => {
               <Text
                 size="md"
                 weight={isSelected ? "bold" : "normal"}
-                color={isSelected ? color.surface : color.ink}
+                color={isSelected ? colors.surface : colors.ink}
               >
                 {topic}
               </Text>
@@ -40,28 +44,33 @@ const TopicSelector = ({ topics, selected, onChange }: Props) => {
   );
 };
 
-const styles = StyleSheet.create({
-  sectionTitle: {
-    fontSize: 22,
-    color: color.ink,
-  },
-  chips: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    marginTop: spacing.xs,
-    marginRight: -spacing.sm,
-  },
-  chip: {
-    borderWidth: 1,
-    borderColor: color.line,
-    backgroundColor: color.surface,
-    borderRadius: 999,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    marginRight: spacing.sm,
-    marginBottom: spacing.sm,
-  },
-  chipSelected: { backgroundColor: color.primary, borderColor: color.muted },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    sectionTitle: {
+      fontSize: 22,
+      color: colors.ink,
+    },
+    chips: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      marginTop: spacing.xs,
+      marginRight: -spacing.sm,
+    },
+    chip: {
+      borderWidth: 1,
+      borderColor: colors.line,
+      backgroundColor: colors.surface,
+      borderRadius: 999,
+      paddingVertical: spacing.sm,
+      paddingHorizontal: spacing.md,
+      marginRight: spacing.sm,
+      marginBottom: spacing.sm,
+    },
+    chipSelected: {
+      backgroundColor: colors.primary,
+      borderColor: colors.muted,
+    },
+  });
+}
 
 export default TopicSelector;

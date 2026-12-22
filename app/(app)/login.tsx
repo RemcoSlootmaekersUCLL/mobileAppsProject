@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -7,8 +7,10 @@ import Header from "@/components/Header";
 import { LoginRequest } from "@/types";
 import { router } from "expo-router";
 import LoginForm from "@/components/login/LoginForm";
-import { color } from "@/theme/colors";
 import { spacing } from "@/theme/spacing";
+import { useAppColors } from "@/hooks/useAppColors";
+import { AppColors } from "@/theme/colors";
+import { useChatStore } from "@/state/useChatStore";
 
 const initialForm: LoginRequest = {
   email: "",
@@ -21,6 +23,9 @@ export default function LoginPage() {
 
   const login = useAuthStore((state) => state.login);
 
+  const { colors } = useAppColors();
+  const styles = createStyles(colors);
+
   function updateField(field: keyof LoginRequest, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
   }
@@ -29,6 +34,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login(credentials.email, credentials.password);
+      useChatStore.getState().resetConversation();
       router.replace("/");
     } finally {
       setSubmitting(false);
@@ -54,24 +60,27 @@ export default function LoginPage() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: color.canvas,
-  },
-  flex: {
-    flex: 1,
-  },
-  scroll: {
-    flexGrow: 1,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.lg,
-    gap: 16,
-  },
-  error: {
-    borderRadius: 10,
-    backgroundColor: color.alertSoft,
-    padding: spacing.md,
-  },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    safe: {
+      flex: 1,
+      backgroundColor: colors.canvas,
+    },
+    flex: {
+      flex: 1,
+    },
+    scroll: {
+      flexGrow: 1,
+      paddingHorizontal: spacing.lg,
+      paddingTop: spacing.md,
+      paddingBottom: spacing.lg,
+      gap: 16,
+    },
+    error: {
+      borderRadius: 10,
+      backgroundColor: colors.alertSoft,
+      padding: spacing.md,
+      color: colors.alert,
+    },
+  });
+}
