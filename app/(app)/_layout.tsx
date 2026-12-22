@@ -12,7 +12,6 @@ import {
 } from "expo-local-authentication";
 import BiometricUnlockScreen from "./BiometricUnlockScreen";
 import { useAppColors } from "@/hooks/useAppColors";
-import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 
 export default function AppLayout() {
@@ -29,7 +28,6 @@ export default function AppLayout() {
 
   const { mode } = useAppColors();
   const { colors } = useAppColors();
-  const [fontsLoaded, fontError] = useFonts(Ionicons.font);
 
   useEffect(() => {
     const {
@@ -40,9 +38,6 @@ export default function AppLayout() {
 
     return () => subscription.unsubscribe();
   }, []);
-
-  if (fontError) throw fontError;
-  if (!fontsLoaded) return null;
 
   async function unlockWithBiometrics() {
     setIsUnlocking(false);
