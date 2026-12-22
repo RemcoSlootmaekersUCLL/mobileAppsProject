@@ -41,15 +41,11 @@ const ANIMALS = [
   "Konijn",
 ];
 
-interface Props {
-  psychologistsOnline?: number;
-}
-
 const pick = <T,>(list: T[]): T =>
   list[Math.floor(Math.random() * list.length)];
 const makeNickname = () => `${pick(ADJECTIVES)} ${pick(ANIMALS)}`;
 
-export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
+export default function VisitorHomeScreen() {
   const [nickname, setNickname] = useState("");
   const [crisisOpen, setCrisisOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
@@ -107,11 +103,6 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
     }
   }
 
-  const availability =
-    psychologistsOnline > 0
-      ? `${psychologistsOnline} ${psychologistsOnline === 1 ? "psycholoog is" : "psychologen zijn"} nu beschikbaar`
-      : "Er is niemand beschikbaar op dit moment. Je zal in een wachtrij geplaatst worden en verwittigd worden als er iemand vrij is.";
-
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
       <ScrollView
@@ -144,7 +135,6 @@ export default function VisitorHomeScreen({ psychologistsOnline = 0 }: Props) {
           backgroundColor={colors.primary}
           textColor={colors.surface}
         />
-        <Text style={styles.availability}>{availability}</Text>
 
         <ExtraHomeInfo />
       </ScrollView>
